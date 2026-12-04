@@ -72,8 +72,11 @@ function verifySignature(secret, body, signature) {
 }
 
 function mapWebhookToDonation(event) {
+  const payload = event && event.payload ? event.payload : {};
+  const paymentEntity = payload.payment && payload.payment.entity ? payload.payment.entity : null;
   if (event.event === 'payment.captured') {
-    const p = event.payload.payment.entity;
+    if (!paymentEntity || !paymentEntity.id) return null;
+    const p = paymentEntity;
     return {
       payment_id: p.id,
       order_id: p.order_id || null,
@@ -89,8 +92,9 @@ function mapWebhookToDonation(event) {
     };
   }
   if (event.event === 'subscription.charged') {
-    const p = event.payload.payment.entity;
-    const sub = event.payload.subscription && event.payload.subscription.entity;
+    if (!paymentEntity || !paymentEntity.id) return null;
+    const p = paymentEntity;
+    const sub = payload.subscription && payload.subscription.entity;
     return {
       payment_id: p.id,
       order_id: null,

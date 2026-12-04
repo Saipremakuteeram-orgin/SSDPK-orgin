@@ -235,7 +235,7 @@
 </footer>
 
 <script src="/js/main.js?v=1.4.1"></script>
-<script src="/js/supabase-client.js?v=1.1.0"></script>
+<script src="/js/supabase-client.js?v=1.2.0"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   // Check redirect if session already exists
@@ -415,12 +415,14 @@ document.addEventListener('DOMContentLoaded', () => {
           return;
         }
 
-        // Send welcome email on Google registration
-        fetch('/api/send-welcome', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, name: fullName })
-        }).catch(err => console.error('Failed to send welcome email:', err));
+        // Send welcome email on Google registration (authenticated).
+        if (session.access_token) {
+          fetch('/api/send-welcome', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + session.access_token },
+            body: JSON.stringify({ email, name: fullName })
+          }).catch(err => console.error('Failed to send welcome email:', err));
+        }
       }
 
       localStorage.setItem('sspk_session', JSON.stringify({ role: 'user', identifier: email }));

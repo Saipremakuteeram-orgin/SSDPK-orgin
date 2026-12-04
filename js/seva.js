@@ -45,6 +45,16 @@ export function hasSession(session) {
   return !!(session && session.role && session.identifier);
 }
 
+async function getAuthToken() {
+  try {
+    if (typeof window === 'undefined' || !window.supabase || !window.supabase.auth) return null;
+    const { data } = await window.supabase.auth.getSession();
+    return data && data.session ? data.session.access_token : null;
+  } catch (e) {
+    return null;
+  }
+}
+
 export function getSessionEmail() {
   if (typeof window === 'undefined' || typeof localStorage === 'undefined') return null;
   let raw = null;
@@ -198,19 +208,22 @@ async function handleAuto(doc, btn) {
       description: 'Monthly Seva',
       prefill: { name: donor.name, email: donor.email, contact: donor.phone },
       theme: { color: '#C07A3E' },
-      handler: function(response) {
+      handler: async function(response) {
         const email = getSessionEmail();
         if (email && response && response.razorpay_subscription_id) {
-          fetch('/api/razorpay/subscribe', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              subscription_id: response.razorpay_subscription_id,
-              email: email,
-              name: donor.name,
-              phone: donor.phone
-            })
-          }).catch(function() { /* non-blocking attribution */ });
+          const token = await getAuthToken();
+          if (token) {
+            fetch('/api/razorpay/subscribe', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+              body: JSON.stringify({
+                subscription_id: response.razorpay_subscription_id,
+                email: email,
+                name: donor.name,
+                phone: donor.phone
+              })
+            }).catch(function() { /* non-blocking attribution */ });
+          }
         }
         alert('Sai Ram! Your monthly seva has been set up.');
       }
@@ -289,10 +302,10 @@ export function formatSocialProof(count){ count=Number(count)||0; if(count===0) 
 export async function loadSocialProof(){
   const el=document.getElementById('socialProofText'); if(!el) return;
   try{
-    const res=await fetch('/api/razorpay/history'); const j=await res.json();
-    const thisMonth=new Date().toISOString().slice(0,7);
-    const count=(j.data||j||[]).filter(d=> (d.created_at||'').startsWith(thisMonth)).length;
-    el.textContent=formatSocialProof(count);
+    // Public stats endpoint: returns only the monthly donor count, never donor data.
+    const res=await fetch('/api/razorpay/stats');
+    const j=await res.json();
+    el.textContent=formatSocialProof(Number(j && j.count) || 0);
   }catch(e){ el.textContent=formatSocialProof(0); }
 }
 if(typeof module!=='undefined' && module.exports){ module.exports.getImpactText=getImpactText; module.exports.formatSocialProof=formatSocialProof; module.exports.loadSocialProof=loadSocialProof; }

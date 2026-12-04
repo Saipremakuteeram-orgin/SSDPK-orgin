@@ -24,7 +24,7 @@ var supabase = window.supabase.createClient(DEFAULT_SUPABASE_URL, DEFAULT_SUPABA
 // DOMContentLoaded, which fires after this fetch completes in practice.
 (async () => {
   try {
-    const res = await fetch('/api/config', { cache: 'force-cache' });
+    const res = await fetch('/api/config');
     if (res.ok) {
       const data = await res.json();
       if (data.SUPABASE_URL && data.SUPABASE_ANON_KEY) {

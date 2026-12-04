@@ -1,4 +1,5 @@
 docs/
+.env.example
 .vercel/
 graphify-out/
 graphify-tool/

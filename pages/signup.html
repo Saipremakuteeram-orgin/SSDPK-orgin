@@ -281,7 +281,7 @@
 </footer>
 
 <script src="/js/main.js?v=1.4.1"></script>
-<script src="/js/supabase-client.js?v=1.1.0"></script>
+<script src="/js/supabase-client.js?v=1.2.0"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   // Check redirect if session already exists
@@ -422,12 +422,16 @@ document.addEventListener('DOMContentLoaded', () => {
           return;
         }
 
-        // Send welcome email on Google registration
-        fetch('/api/send-welcome', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, name: fullName })
-        }).catch(err => console.error('Failed to send welcome email:', err));
+        // Send welcome email on Google registration (authenticated so the
+        // endpoint cannot be used as an open mail relay).
+        const welcomeToken = session.access_token;
+        if (welcomeToken) {
+          fetch('/api/send-welcome', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + welcomeToken },
+            body: JSON.stringify({ email, name: fullName })
+          }).catch(err => console.error('Failed to send welcome email:', err));
+        }
       }
 
       localStorage.setItem('sspk_session', JSON.stringify({ role: 'user', identifier: email }));
@@ -510,11 +514,16 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       if (email) {
-        fetch('/api/send-welcome', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, name: fname + ' ' + lname })
-        }).catch(err => console.error('Failed to send welcome email:', err));
+        // Only signed-in accounts may trigger the welcome email.
+        const { data: sess } = await supabase.auth.getSession();
+        const welcomeToken = sess && sess.session ? sess.session.access_token : null;
+        if (welcomeToken) {
+          fetch('/api/send-welcome', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + welcomeToken },
+            body: JSON.stringify({ email, name: fname + ' ' + lname })
+          }).catch(err => console.error('Failed to send welcome email:', err));
+        }
       }
 
       const identifier = email || phone;

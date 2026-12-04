@@ -21,12 +21,16 @@ SSDPK-orgin/
 │   ├── signup.html            # Member registration
 │   └── reset-password.html    # Password recovery
 ├── api/                       ← Vercel Serverless Functions
-│   ├── config.js              # Serves publishable Supabase credentials
-│   ├── notify-event.js        # Email notifications for upcoming events
-│   ├── send-welcome.js        # Welcome email on registration
+│   ├── config.js              # Serves publishable Supabase credentials only
+│   ├── chat.js                # Server-side Gemini proxy for the Sai AI chatbot
+│   ├── notify-event.js        # Admin-only event notification emails
+│   ├── send-welcome.js        # Authenticated welcome email on registration
 │   ├── weekly-messages.js     # Weekly media upload/download, event report upload
-│   ├── razorpay/              # Order, subscription, plans, webhook, history, etc.
-│   └── shared/                ← Admin auth, Telegram bot, validators
+│   ├── razorpay.js            # Dispatcher: order, payment-link, subscription, config,
+│   │                          #   history, subscribe, plans, stats, webhook
+│   ├── razorpay/              # Razorpay payload/signature helpers + Telegram alerts
+│   └── shared/                ← Admin auth (_admin-auth), token auth (_auth),
+│                                security helpers (_security), Telegram, validators
 ├── css/                       ← Theme & page styles
 │   ├── theme.css              ← Main stylesheet (tokens, components)
 │   ├── divine.css             ← Sacred/typography extras
@@ -47,8 +51,11 @@ SSDPK-orgin/
 ├── audio/                     ← Audio assets
 ├── images/                    ← High-res images
 ├── image_for_quote/           ← Optimized daily-blessings images
-├── tests/                     ← Vitest test suite (175+ tests)
+├── tests/                     ← Vitest test suite (224 tests)
+│   └── setup.js               ← Test env shim (localStorage under Node 22+)
+├── scripts/                   ← Maintenance scripts (e.g. purge-vercel-cache.js)
 ├── docs/superpowers/          ← Plans & design specs (agent-generated)
+├── docs/reports/              ← Historical SEO audit reports (PDF/CSV)
 ├── .github/workflows/         ← CI tests + Supabase keep-alive
 ├── vercel.json                ← Rewrites (pages + API) and clean URLs
 ├── package.json               ← Dependencies & test scripts
@@ -56,8 +63,11 @@ SSDPK-orgin/
 ├── .gitignore                 ← Git exclusion patterns
 ├── README.md                  ← Project overview
 ├── STRUCTURE.md               ← This file
+├── bot.py                     ← Telegram bot service (runs outside Vercel)
+├── bot-requirements.txt       ← Python dependencies for bot.py
 ├── supabase_donations.sql     ← Donations schema (public reference)
-├── logo.jpg                   ← Primary trust logo
+├── logo.jpg                   ← Primary trust logo (also .avif / .webp)
+├── share-image.jpg            ← Open Graph / social share image
 ├── favicon-16.png             ← Browser favicon
 ├── favicon-32.png             ← Browser favicon
 ├── apple-touch-icon.png       ← Mobile home-screen icon

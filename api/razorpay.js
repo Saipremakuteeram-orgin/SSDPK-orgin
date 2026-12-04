@@ -4,8 +4,19 @@
 
 const { createClient } = require('@supabase/supabase-js');
 const { validateAmount, buildOrderPayload, buildPaymentLinkPayload, buildSubscriptionPayload, verifySignature, mapWebhookToDonation } = require('./razorpay/_helpers.cjs');
-const { razorpayHeaders, cors } = require('./razorpay/_lib.js');
+const { razorpayHeaders } = require('./razorpay/_lib.js');
 const sendTelegramAlert = require('./razorpay/_telegram.js');
+const { isAdminEmail, checkSiteAdmin } = require('./shared/_admin-auth.cjs');
+const {
+  applyCors,
+  enforceSameOrigin,
+  secureApiHeaders,
+  bearerToken,
+  clientIp,
+  rateLimit,
+  readBody,
+  readJson
+} = require('./shared/_security.cjs');
 
 const PURPOSES = [
   { id: 'annadana', amount: 101, labelKey: 'seva.purposeAnnadana' },
@@ -14,8 +25,15 @@ const PURPOSES = [
   { id: 'grocery', amount: 251, labelKey: 'seva.purposeGrocery' }
 ];
 
+// Money-moving endpoints create real Razorpay resources, so they are throttled
+// per client IP. Serverless instances are ephemeral; this is a cost barrier.
+const CREATE_LIMIT_PER_MINUTE = 10;
+
 module.exports = async function handler(req, res) {
-  cors(res);
+  if (!applyCors(req, res, 'GET, POST, OPTIONS', 'Content-Type, Authorization, X-Razorpay-Signature')) {
+    return res.status(403).json({ error: 'Origin not allowed' });
+  }
+  secureApiHeaders(res);
   if (req.method === 'OPTIONS') return res.status(200).end();
 
   const url = new URL(req.url || '/', 'http://x');
@@ -30,23 +48,72 @@ module.exports = async function handler(req, res) {
   if (action === 'payment_link' || action === 'paymentlink') action = 'payment-link';
   if (action === 'razorpay' || action === '') action = 'order'; // fallback
 
-  switch (action) {
-    case 'order': return handleOrder(req, res);
-    case 'payment-link': return handlePaymentLink(req, res);
-    case 'subscription': return handleSubscription(req, res);
-    case 'config': return handleConfig(req, res);
-    case 'history': return handleHistory(req, res);
-    case 'subscribe': return handleSubscribe(req, res);
-    case 'plans': return handlePlans(req, res);
-    case 'webhook': return handleWebhook(req, res);
-    default: return res.status(404).json({ error: 'Unknown razorpay action: ' + action });
+  try {
+    switch (action) {
+      case 'order': return await handleOrder(req, res);
+      case 'payment-link': return await handlePaymentLink(req, res);
+      case 'subscription': return await handleSubscription(req, res);
+      case 'config': return await handleConfig(req, res);
+      case 'history': return await handleHistory(req, res);
+      case 'subscribe': return await handleSubscribe(req, res);
+      case 'plans': return await handlePlans(req, res);
+      case 'stats': return await handleStats(req, res);
+      case 'webhook': return await handleWebhook(req, res);
+      default: return res.status(404).json({ error: 'Unknown razorpay action' });
+    }
+  } catch (e) {
+    const status = e && e.statusCode ? e.statusCode : 500;
+    if (status >= 500) console.error('[razorpay]', action, e && e.message);
+    return res.status(status).json({
+      error: status === 413 ? 'Request body too large' : status === 400 ? 'Invalid JSON body' : 'Server error'
+    });
   }
 };
 
+function jsonBody(req, maxBytes) {
+  return readJson(req, maxBytes || 16 * 1024);
+}
+
+function tooMany(res) {
+  res.setHeader('Retry-After', '60');
+  return res.status(429).json({ error: 'Too many requests. Please wait a minute and try again.' });
+}
+
+function supabaseOrFail(res) {
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!supabaseUrl || !serviceKey) {
+    res.status(500).json({ error: 'Server not configured' });
+    return null;
+  }
+  return createClient(supabaseUrl, serviceKey);
+}
+
+// Verifies a Supabase access token and returns the authenticated user's email.
+async function verifiedEmail(sb, req) {
+  const token = bearerToken(req);
+  if (!token) return null;
+  try {
+    const { data, error } = await sb.auth.getUser(token);
+    if (error || !data || !data.user || !data.user.email) return null;
+    return data.user.email.trim().toLowerCase();
+  } catch (e) {
+    return null;
+  }
+}
+
+async function isAdminEmailVerified(sb, email) {
+  if (!email) return false;
+  if (isAdminEmail(email)) return true;
+  return checkSiteAdmin(sb, email);
+}
+
 async function handleOrder(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
-  const body = await readBody(req);
-  const { amount, purpose, donor } = parseJson(body);
+  if (!enforceSameOrigin(req, res)) return;
+  if (!rateLimit('order:' + clientIp(req), CREATE_LIMIT_PER_MINUTE, 60 * 1000).allowed) return tooMany(res);
+  const body = await jsonBody(req);
+  const { amount, purpose, donor } = body;
   const rupees = validateAmount(amount);
   if (rupees === null) return res.status(400).json({ error: 'Invalid amount' });
   const payload = buildOrderPayload(rupees, purpose, donor);
@@ -56,13 +123,15 @@ async function handleOrder(req, res) {
     const data = await rp.json();
     if (!rp.ok) return res.status(502).json({ error: data.error && data.error.description || 'Razorpay order failed' });
     return res.status(200).json({ order_id: data.id, key_id: process.env.RAZORPAY_KEY_ID, amount: rupees, currency: 'INR' });
-  } catch (e) { return res.status(500).json({ error: e.message }); }
+  } catch (e) { return res.status(500).json({ error: 'Razorpay order failed' }); }
 }
 
 async function handlePaymentLink(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
-  const body = await readBody(req);
-  const { amount, purpose, donor } = parseJson(body);
+  if (!enforceSameOrigin(req, res)) return;
+  if (!rateLimit('payment-link:' + clientIp(req), CREATE_LIMIT_PER_MINUTE, 60 * 1000).allowed) return tooMany(res);
+  const body = await jsonBody(req);
+  const { amount, purpose, donor } = body;
   const rupees = validateAmount(amount);
   if (rupees === null) return res.status(400).json({ error: 'Invalid amount' });
   const payload = buildPaymentLinkPayload(rupees, purpose, donor);
@@ -71,13 +140,15 @@ async function handlePaymentLink(req, res) {
     const data = await rp.json();
     if (!rp.ok) return res.status(502).json({ error: data.error && data.error.description || 'Razorpay link failed' });
     return res.status(200).json({ short_url: data.short_url, id: data.id });
-  } catch (e) { return res.status(500).json({ error: e.message }); }
+  } catch (e) { return res.status(500).json({ error: 'Razorpay link failed' }); }
 }
 
 async function handleSubscription(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
-  const body = await readBody(req);
-  const { amount, interval, donor } = parseJson(body);
+  if (!enforceSameOrigin(req, res)) return;
+  if (!rateLimit('subscription:' + clientIp(req), CREATE_LIMIT_PER_MINUTE, 60 * 1000).allowed) return tooMany(res);
+  const body = await jsonBody(req);
+  const { amount, interval, donor } = body;
   const rupees = validateAmount(amount);
   if (rupees === null) return res.status(400).json({ error: 'Invalid amount' });
   const payload = buildSubscriptionPayload(rupees, interval, donor);
@@ -86,17 +157,18 @@ async function handleSubscription(req, res) {
     const data = await rp.json();
     if (!rp.ok) return res.status(502).json({ error: data.error && data.error.description || 'Razorpay subscription failed' });
     return res.status(200).json({ subscription_id: data.id, key_id: process.env.RAZORPAY_KEY_ID, amount: rupees });
-  } catch (e) { return res.status(500).json({ error: e.message }); }
+  } catch (e) { return res.status(500).json({ error: 'Razorpay subscription failed' }); }
 }
 
 async function handleConfig(req, res) {
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
+  if (!enforceSameOrigin(req, res)) return;
   const paymentLinkId = process.env.RAZORPAY_PAYMENT_LINK_ID || '';
   const subscriptionId = process.env.RAZORPAY_SUBSCRIPTION_ID || '';
   let paymentLinkShortUrl = null;
   if (paymentLinkId) {
     try {
-      const rp = await fetch('https://api.razorpay.com/v1/payment_links/' + paymentLinkId, { headers: razorpayHeaders() });
+      const rp = await fetch('https://api.razorpay.com/v1/payment_links/' + encodeURIComponent(paymentLinkId), { headers: razorpayHeaders() });
       const data = await rp.json();
       if (rp.ok && data.short_url) paymentLinkShortUrl = data.short_url;
     } catch (e) {}
@@ -104,38 +176,88 @@ async function handleConfig(req, res) {
   return res.status(200).json({ key_id: process.env.RAZORPAY_KEY_ID || '', payment_link_id: paymentLinkId || null, payment_link_short_url: paymentLinkShortUrl, subscription_id: subscriptionId || null });
 }
 
+// Only the authenticated donor (or an admin) may read a contribution history.
 async function handleHistory(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
-  const body = await readBody(req);
-  const { email } = parseJson(body);
-  if (!email || typeof email !== 'string' || !email.includes('@')) return res.status(400).json({ error: 'email is required' });
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!supabaseUrl || !serviceKey) return res.status(500).json({ error: 'Server not configured' });
+  if (!enforceSameOrigin(req, res)) return;
+  if (!rateLimit('history:' + clientIp(req), 30, 60 * 1000).allowed) return tooMany(res);
+
+  const sb = supabaseOrFail(res);
+  if (!sb) return;
+
+  const actorEmail = await verifiedEmail(sb, req);
+  if (!actorEmail) return res.status(401).json({ error: 'Sign in to view your contribution history' });
+
+  const body = await jsonBody(req);
+  const requested = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+  const admin = await isAdminEmailVerified(sb, actorEmail);
+
+  if (requested && requested !== actorEmail && !admin) {
+    return res.status(403).json({ error: 'You can only view your own contribution history' });
+  }
+  const email = requested || actorEmail;
+  if (!email.includes('@')) return res.status(400).json({ error: 'A valid email is required' });
+
   try {
-    const sb = createClient(supabaseUrl, serviceKey);
     const { data, error } = await sb.from('donations').select('payment_id, subscription_id, amount, currency, purpose, method, status, created_at').eq('donor_email', email).order('created_at', { ascending: false }).limit(100);
-    if (error) return res.status(500).json({ error: error.message });
+    if (error) return res.status(500).json({ error: 'Could not load contribution history' });
     const rows = data || [];
     const autopaySubs = Array.from(new Set(rows.map((r) => r.subscription_id).filter(Boolean)));
     return res.status(200).json({ total: rows.length, payments: rows, autopay: { active: autopaySubs.length > 0, subscription_ids: autopaySubs } });
-  } catch (e) { return res.status(500).json({ error: e.message }); }
+  } catch (e) { return res.status(500).json({ error: 'Could not load contribution history' }); }
 }
 
+// Monthly donor count only — no personal data. Used for the social-proof line.
+async function handleStats(req, res) {
+  if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
+  if (!enforceSameOrigin(req, res)) return;
+  if (!rateLimit('stats:' + clientIp(req), 60, 60 * 1000).allowed) return tooMany(res);
+
+  const sb = supabaseOrFail(res);
+  if (!sb) return;
+
+  const now = new Date();
+  const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString();
+  try {
+    const { count, error } = await sb
+      .from('donations')
+      .select('payment_id', { count: 'exact', head: true })
+      .gte('created_at', monthStart);
+    if (error) return res.status(500).json({ error: 'Could not load contribution stats' });
+    return res.status(200).json({ month: monthStart.slice(0, 7), count: count || 0 });
+  } catch (e) { return res.status(500).json({ error: 'Could not load contribution stats' }); }
+}
+
+// Records the donor email for a Razorpay subscription. The email must come from
+// a verified Supabase session so a caller cannot attach a subscription to an
+// arbitrary person's address.
 async function handleSubscribe(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
-  const body = await readBody(req);
-  const { subscription_id, email, name, phone } = parseJson(body);
-  if (!subscription_id || !email) return res.status(400).json({ error: 'subscription_id and email are required' });
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!supabaseUrl || !serviceKey) return res.status(500).json({ error: 'Server not configured' });
+  if (!enforceSameOrigin(req, res)) return;
+  if (!rateLimit('subscribe:' + clientIp(req), 20, 60 * 1000).allowed) return tooMany(res);
+
+  const sb = supabaseOrFail(res);
+  if (!sb) return;
+
+  const actorEmail = await verifiedEmail(sb, req);
+  if (!actorEmail) return res.status(401).json({ error: 'Sign in to link a monthly seva subscription' });
+
+  const body = await jsonBody(req);
+  const subscriptionId = typeof body.subscription_id === 'string' ? body.subscription_id.trim() : '';
+  if (!subscriptionId) return res.status(400).json({ error: 'subscription_id is required' });
+  if (!/^sub_[A-Za-z0-9]+$/.test(subscriptionId)) return res.status(400).json({ error: 'Invalid subscription_id' });
+
+  const claimed = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+  if (claimed && claimed !== actorEmail) return res.status(403).json({ error: 'Email does not match the signed-in account' });
+
+  const name = typeof body.name === 'string' ? body.name.trim().slice(0, 120) : null;
+  const phone = typeof body.phone === 'string' ? body.phone.trim().slice(0, 30) : null;
+
   try {
-    const sb = createClient(supabaseUrl, serviceKey);
-    const { error } = await sb.from('subscribers').upsert({ subscription_id, donor_email: email, donor_name: name || null, donor_phone: phone || null, status: 'active' }, { onConflict: 'subscription_id' });
-    if (error) return res.status(500).json({ error: error.message });
+    const { error } = await sb.from('subscribers').upsert({ subscription_id: subscriptionId, donor_email: actorEmail, donor_name: name, donor_phone: phone, status: 'active' }, { onConflict: 'subscription_id' });
+    if (error) return res.status(500).json({ error: 'Could not save subscription' });
     return res.status(200).json({ ok: true });
-  } catch (e) { return res.status(500).json({ error: e.message }); }
+  } catch (e) { return res.status(500).json({ error: 'Could not save subscription' }); }
 }
 
 async function handlePlans(req, res) {
@@ -145,11 +267,12 @@ async function handlePlans(req, res) {
 
 async function handleWebhook(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
-  const rawBody = await readBody(req);
+  const rawBody = await readBody(req, 256 * 1024);
   const signature = req.headers['x-razorpay-signature'] || '';
   const secret = process.env.RAZORPAY_WEBHOOK_SECRET;
   if (!verifySignature(secret, rawBody, signature)) return res.status(400).json({ error: 'Invalid signature' });
-  const event = parseJson(rawBody);
+  let event;
+  try { event = JSON.parse(rawBody || '{}'); } catch (e) { return res.status(400).json({ error: 'Invalid payload' }); }
   const row = mapWebhookToDonation(event);
   if (!row) return res.status(200).json({ received: true, ignored: true });
   try {
@@ -169,11 +292,6 @@ async function handleWebhook(req, res) {
     return res.status(200).json({ received: true });
   } catch (e) { console.error('webhook processing error:', e.message); return res.status(500).json({ error: 'Processing failed' }); }
 }
-
-function readBody(req) {
-  return new Promise((resolve) => { let d = ''; req.on('data', (c) => { d += c; }); req.on('end', () => resolve(d)); });
-}
-function parseJson(body) { try { return JSON.parse(body || '{}'); } catch (e) { return {}; } }
 
 // ── Mirror a captured donation to the Trust CRM as a digital-credit (income)
 // transaction. Best-effort — never blocks the user's donation. Reads

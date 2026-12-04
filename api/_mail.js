@@ -2,21 +2,26 @@
 // Shared Resend caller for Vercel serverless functions (notify-event, send-welcome).
 // Uses Resend's batch endpoint: https://resend.com/docs/api-reference/emails/send-batch-emails
 
-const RESEND_BATCH_URL = 'https://api.resend.com/batch';
+const { applyCors, readBody: readLimitedBody } = require('./shared/_security.cjs');
 
-function cors(res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+const RESEND_BATCH_URL = 'https://api.resend.com/batch';
+const MAX_EMAILS_PER_REQUEST = 2000;
+
+// Only allow-listed browser origins may call these endpoints cross-origin.
+function cors(req, res) {
+  return applyCors(req, res, 'GET, POST, OPTIONS', 'Content-Type, Authorization');
 }
 
-function readBody(req) {
-  return new Promise((resolve, reject) => {
-    let d = '';
-    req.on('data', (c) => { d += c; });
-    req.on('end', () => { try { resolve(JSON.parse(d || '{}')); } catch (e) { reject(new Error('Invalid JSON body')); } });
-    req.on('error', reject);
-  });
+// Size-capped JSON body reader (default 64KB).
+async function readBody(req) {
+  const raw = await readLimitedBody(req, 64 * 1024);
+  try {
+    return JSON.parse(raw || '{}');
+  } catch (e) {
+    const err = new Error('Invalid JSON body');
+    err.statusCode = 400;
+    throw err;
+  }
 }
 
 function getApiKey() {
@@ -86,4 +91,4 @@ async function sendBatch(messages) {
   return { ok: failed === 0, sent: sent, failed: failed, results: results };
 }
 
-module.exports = { cors, readBody, getApiKey, fromAddress, fromEmail, isValidEmail, sendBatch };
+module.exports = { cors, readBody, getApiKey, fromAddress, fromEmail, isValidEmail, sendBatch, MAX_EMAILS_PER_REQUEST };

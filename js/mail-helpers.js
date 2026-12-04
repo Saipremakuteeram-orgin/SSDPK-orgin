@@ -14,8 +14,20 @@ function buildEmailFooter(fromEmail) {
   return '<div style="background:#faf6f0;padding:24px;text-align:center;">' +
     '<img src="data:image/jpeg;base64,' + LOGO_BASE64 + '" alt="Sathya Sai Prema Kuteeram" width="80" height="80" style="display:block;margin:0 auto 10px;width:80px;height:80px;border-radius:50%;object-fit:cover;" />' +
     '<div style="font-size:12px;color:#8a6d57;line-height:1.6;">Love All, Serve All &mdash; Sathya Sai Prema Kuteeram</div>' +
-    '<div style="font-size:11px;color:#a08b74;margin-top:6px;">From: ' + sender + '</div>' +
+    '<div style="font-size:11px;color:#a08b74;margin-top:6px;">From: ' + escapeHtml(sender) + '</div>' +
   '</div>';
+}
+
+// Escapes a value before it is interpolated into email HTML. Email bodies are
+// rendered by mail clients, so an unescaped member name or event field is an
+// HTML/script-injection vector inside the trust's own branding.
+function escapeHtml(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 function chunkArray(items, size) {
@@ -98,8 +110,8 @@ function buildEventEmail(event, baseUrl, fromEmail) {
   const coordHtml = (coordinator || contact)
     ? '<div style="background:#fdf2e9;border:1px solid #f0dcc4;border-radius:8px;padding:14px 16px;margin:20px 0;">' +
         '<div style="font-size:11px;font-weight:700;text-transform:uppercase;color:#c46a1a;letter-spacing:0.05em;margin-bottom:6px;">Event Coordinator</div>' +
-        '<div style="font-weight:600;color:#2b2118;">' + (coordinator || '') + '</div>' +
-        (contact ? '<div style="color:#8a6d57;margin-top:4px;">📞 ' + contact + '</div>' : '') +
+        '<div style="font-weight:600;color:#2b2118;">' + escapeHtml(coordinator || '') + '</div>' +
+        (contact ? '<div style="color:#8a6d57;margin-top:4px;">📞 ' + escapeHtml(contact) + '</div>' : '') +
       '</div>'
     : '';
 
@@ -113,13 +125,13 @@ function buildEventEmail(event, baseUrl, fromEmail) {
           '<p style="margin:0 0 16px;">Sai Ram!</p>' +
           '<p style="margin:0 0 20px;">A new event has been added:</p>' +
           '<div style="border-left:4px solid #c46a1a;padding:4px 0 4px 16px;margin-bottom:16px;">' +
-            '<h2 style="margin:0 0 4px;color:#2b2118;font-size:18px;">' + title + '</h2>' +
-            '<div style="font-size:12px;color:#c46a1a;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">' + categoryLabel + '</div>' +
+            '<h2 style="margin:0 0 4px;color:#2b2118;font-size:18px;">' + escapeHtml(title) + '</h2>' +
+            '<div style="font-size:12px;color:#c46a1a;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">' + escapeHtml(categoryLabel) + '</div>' +
           '</div>' +
           metaHtml +
-          (description ? '<p style="line-height:1.7;color:#3d3428;">' + description + '</p>' : '') +
+          (description ? '<p style="line-height:1.7;color:#3d3428;">' + escapeHtml(description) + '</p>' : '') +
           coordHtml +
-          '<a href="' + detailsUrl + '" style="display:inline-block;background:#c46a1a;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:6px;font-weight:600;">View Event Details</a>' +
+          '<a href="' + escapeHtml(detailsUrl) + '" style="display:inline-block;background:#c46a1a;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:6px;font-weight:600;">View Event Details</a>' +
         '</div>' +
         buildEmailFooter(fromEmail) +
       '</div>' +
@@ -136,8 +148,8 @@ function metaItem(icon, label, value) {
   return '<div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;">' +
     '<div style="font-size:16px;width:24px;">' + icon + '</div>' +
     '<div>' +
-      '<div style="font-size:10px;color:#8a6d57;text-transform:uppercase;font-weight:700;letter-spacing:0.05em;">' + label + '</div>' +
-      '<div style="color:#2b2118;">' + value + '</div>' +
+      '<div style="font-size:10px;color:#8a6d57;text-transform:uppercase;font-weight:700;letter-spacing:0.05em;">' + escapeHtml(label) + '</div>' +
+      '<div style="color:#2b2118;">' + escapeHtml(value) + '</div>' +
     '</div>' +
   '</div>';
 }
@@ -164,7 +176,7 @@ function buildWelcomeEmail(name, fromEmail) {
           '<h1 style="margin:0;color:#ffffff;font-size:20px;">Sathya Sai Prema Kuteeram</h1>' +
         '</div>' +
         '<div style="padding:24px;">' +
-          '<h2 style="margin:0 0 12px;color:#2b2118;">Sai Ram, ' + firstName + '!</h2>' +
+          '<h2 style="margin:0 0 12px;color:#2b2118;">Sai Ram, ' + escapeHtml(firstName) + '!</h2>' +
           '<p style="line-height:1.7;margin:0 0 12px;color:#3d3428;">Welcome to Sathya Sai Prema Kuteeram. Your membership has been registered successfully.</p>' +
           '<p style="line-height:1.7;margin:0 0 20px;color:#3d3428;">Stay tuned for upcoming bhajans, seva, and celebrations.</p>' +
           '<a href="https://sathyasaipremakuterram.org/events.html" style="display:inline-block;background:#c46a1a;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:6px;font-weight:600;">View Upcoming Events</a>' +
@@ -182,6 +194,7 @@ function buildWelcomeEmail(name, fromEmail) {
 
 module.exports = {
   LOGO_BASE64,
+  escapeHtml,
   buildEmailFooter,
   chunkArray,
   cleanDescription,

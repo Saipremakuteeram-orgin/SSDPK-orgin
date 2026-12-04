@@ -35,6 +35,7 @@
     { "source": "/contact.html", "destination": "/pages/contact" },
     { "source": "/sitemap.xml", "destination": "/api/sitemap.js" },
     { "source": "/api/config", "destination": "/api/config.js" },
+    { "source": "/api/chat", "destination": "/api/chat.js" },
     { "source": "/api/notify-event", "destination": "/api/notify-event.js" },
     { "source": "/api/send-welcome", "destination": "/api/send-welcome.js" },
     { "source": "/api/razorpay/order", "destination": "/api/razorpay?action=order" },
@@ -44,6 +45,7 @@
     { "source": "/api/razorpay/history", "destination": "/api/razorpay?action=history" },
     { "source": "/api/razorpay/subscribe", "destination": "/api/razorpay?action=subscribe" },
     { "source": "/api/razorpay/plans", "destination": "/api/razorpay?action=plans" },
+    { "source": "/api/razorpay/stats", "destination": "/api/razorpay?action=stats" },
     { "source": "/api/razorpay/webhook", "destination": "/api/razorpay?action=webhook" },
     { "source": "/api/telegram-upload", "destination": "/api/weekly-messages" },
     { "source": "/api/weekly-media", "destination": "/api/weekly-messages" },
@@ -53,6 +55,7 @@
     {
       "source": "/(.*)",
       "headers": [
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },

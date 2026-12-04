@@ -167,10 +167,14 @@ function initDashboard() {
         fname, lname, member_id: uniqueId, registered_at: new Date().toISOString()
       }));
 
-      fetch('/api/send-welcome', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, name: fullName })
-      }).catch(() => {});
+      const welcomeToken = await getToken();
+      if (welcomeToken) {
+        fetch('/api/send-welcome', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + welcomeToken },
+          body: JSON.stringify({ email, name: fullName })
+        }).catch(() => {});
+      }
     }
 
     saveSession('user', email);
@@ -204,9 +208,11 @@ function initDashboard() {
       return;
     }
     try {
+      const token = await getToken();
+      if (!token) throw new Error('Not signed in');
       const res = await fetch('/api/razorpay/history', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
         body: JSON.stringify({ email: session.identifier })
       });
       const data = await res.json();
@@ -640,8 +646,8 @@ function initDashboard() {
       div.className = 'admin-user-row';
       div.innerHTML = `
         <div class="user-info">
-          <strong>${u.fname} ${u.lname}</strong> (ID: ${u.member_id})<br>
-          <small>${u.phone} &middot; ${u.email || 'No Email'} &middot; ${u.place || 'No Place'} &middot; ${u.district || 'No District'}</small>
+          <strong>${escapeHtml(u.fname)} ${escapeHtml(u.lname)}</strong> (ID: ${escapeHtml(u.member_id)})<br>
+          <small>${escapeHtml(u.phone)} &middot; ${escapeHtml(u.email || 'No Email')} &middot; ${escapeHtml(u.place || 'No Place')} &middot; ${escapeHtml(u.district || 'No District')}</small>
         </div>
       `;
       adminList.appendChild(div);
@@ -1172,11 +1178,16 @@ function initDashboard() {
           // Trigger Vercel function to notify users AND sync the CRM budget
           // Function. Fired even when there are no member emails so the CRM
           // always reflects new events.
-          fetch('/api/notify-event', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ event: newEvent, emails })
-          }).catch(err => console.error('Failed to send event notifications:', err));
+          const notifyToken = await getToken();
+          if (notifyToken) {
+            fetch('/api/notify-event', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + notifyToken },
+              body: JSON.stringify({ event: newEvent, emails })
+            }).catch(err => console.error('Failed to send event notifications:', err));
+          } else {
+            console.error('Skipped event notification: no admin session token.');
+          }
         }
       }
 

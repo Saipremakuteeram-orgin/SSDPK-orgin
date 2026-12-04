@@ -114,62 +114,18 @@ CRITICAL RULES:
     pageContext += " The user is currently on the Trustees page. Provide information about the Board of Trustees, their roles, and activities.";
   }
 
-  // Check for saved API key
-  let apiKey = localStorage.getItem('sspk_gemini_key');
-  
+  // The Gemini API key lives only on the server. The browser talks to
+  // /api/chat, which holds the key and applies its own rate limiting. We never
+  // read a provider key from /api/config, /.env or localStorage.
+  const apiKey = 'server-proxy';
+
   function initUI() {
-    if (apiKey) {
-      keySetup.classList.add('hidden');
-      messagesArea.classList.remove('hidden');
-      form.classList.remove('hidden');
-    } else {
-      keySetup.classList.remove('hidden');
-      messagesArea.classList.add('hidden');
-      form.classList.add('hidden');
-    }
+    if (keySetup) keySetup.classList.add('hidden');
+    messagesArea.classList.remove('hidden');
+    form.classList.remove('hidden');
   }
 
-  // Try to load Gemini API key dynamically from local config endpoint or local .env if available
-  async function loadLocalApiKey() {
-    try {
-      const response = await fetch('/api/config');
-      if (response.ok) {
-        const data = await response.json();
-        if (data.GEMINI_API_KEY) {
-          apiKey = data.GEMINI_API_KEY.trim();
-          console.log('Successfully loaded Gemini API key from /api/config');
-          initUI();
-          return;
-        }
-      }
-    } catch (e) {
-      console.log('No /api/config endpoint available, trying raw .env fallback...');
-    }
-
-    if (apiKey) return;
-
-    try {
-      const response = await fetch('/.env');
-      if (response.ok) {
-        const text = await response.text();
-        const lines = text.split('\n');
-        for (const line of lines) {
-          const match = line.match(/^\s*GEMINI_API_KEY\s*=\s*["']?([^"'\r\n#]+)["']?/i);
-          if (match && match[1]) {
-            apiKey = match[1].trim();
-            console.log('Successfully loaded Gemini API key from local fallback .env');
-            initUI();
-            return;
-          }
-        }
-      }
-    } catch (e) {
-      console.warn('Could not load local .env file:', e);
-    }
-  }
-  
   initUI();
-  loadLocalApiKey();
 
   // Toggle Window
   const openChat = () => {
@@ -200,18 +156,6 @@ CRITICAL RULES:
   closeBtn.addEventListener('click', closeChat);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && win.classList.contains('active')) closeChat();
-  });
-
-  // Save Key
-  saveKeyBtn.addEventListener('click', () => {
-    const key = keyInput.value.trim();
-    if (key.length > 20) {
-      localStorage.setItem('sspk_gemini_key', key);
-      apiKey = key;
-      initUI();
-    } else {
-      alert('Please enter a valid Gemini API key.');
-    }
   });
 
   // ══════════════════════════════════════════════════════════════
@@ -417,33 +361,28 @@ CRITICAL RULES:
     const typingId = showTyping();
 
     try {
-      const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + apiKey, {
+      const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{
-            parts: [{ text: 'SYSTEM CONTEXT: ' + pageContext + '\n\nUSER QUESTION: ' + text }]
-          }]
-        })
+        body: JSON.stringify({ message: text, page: window.location.pathname })
       });
 
       removeTyping(typingId);
 
+      const data = await response.json().catch(() => ({}));
+
       if (!response.ok) {
-        const err = await response.json();
-        throw new Error(err.error?.message || 'API Error');
+        throw new Error(data.error || 'API Error');
       }
 
-      const data = await response.json();
-      
-      // Parse usageMetadata and update cumulative tokens
-      if (data.usageMetadata && data.usageMetadata.totalTokenCount) {
-        cumulativeTokens += data.usageMetadata.totalTokenCount;
+      const botReply = data.reply || "I'm sorry, I couldn't process that.";
+
+      if (data.tokens) {
+        cumulativeTokens += data.tokens;
         localStorage.setItem('sspk_chatbot_token_count', cumulativeTokens);
         updateTokenUI();
       }
 
-      const botReply = data.candidates?.[0]?.content?.parts?.[0]?.text || "I'm sorry, I couldn't process that.";
       appendMessage('bot', botReply);
 
     } catch (error) {
@@ -462,9 +401,14 @@ CRITICAL RULES:
     const div = document.createElement('div');
     div.className = 'chat-msg ' + role;
     
-    // Simple markdown parsing for bold text if gemini returns it
-    let htmlText = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    div.innerHTML = htmlText;
+    // Escape model output first, then allow only **bold** markup.
+    const escaped = String(text == null ? '' : text)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+    div.innerHTML = escaped.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
     
     messagesArea.appendChild(div);
     messagesArea.scrollTop = messagesArea.scrollHeight;

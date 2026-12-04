@@ -1,7 +1,16 @@
+// api/config.js — public runtime configuration for the browser.
+// Only values that are SAFE TO EXPOSE belong here. The Supabase anon key is
+// public by design (Row Level Security enforces access); server secrets such as
+// GEMINI_API_KEY, SUPABASE_SERVICE_ROLE_KEY and the CRM secret must never be
+// returned from this endpoint.
+
+const { applyCors, enforceSameOrigin } = require('./shared/_security.cjs');
+
 module.exports = async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  if (!applyCors(req, res, 'GET, OPTIONS')) {
+    return res.status(403).json({ error: 'Origin not allowed' });
+  }
+  res.setHeader('Cache-Control', 'no-store');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
@@ -11,25 +20,17 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  if (!enforceSameOrigin(req, res)) return;
+
   const supabaseUrl = process.env.SUPABASE_URL;
   const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
-  const geminiApiKey = process.env.GEMINI_API_KEY;
 
-  const result = {};
-
-  if (supabaseUrl && supabaseAnonKey) {
-    result.SUPABASE_URL = supabaseUrl;
-    result.SUPABASE_ANON_KEY = supabaseAnonKey;
+  if (!supabaseUrl || !supabaseAnonKey) {
+    return res.status(500).json({ error: 'Supabase is not configured on the server' });
   }
 
-  if (geminiApiKey) {
-    result.GEMINI_API_KEY = geminiApiKey;
-  }
-
-  const hasKeys = Object.keys(result).length > 0;
-  if (!hasKeys) {
-    return res.status(500).json({ error: 'No API keys (SUPABASE or GEMINI) configured on server' });
-  }
-
-  return res.status(200).json(result);
+  return res.status(200).json({
+    SUPABASE_URL: supabaseUrl,
+    SUPABASE_ANON_KEY: supabaseAnonKey
+  });
 };
