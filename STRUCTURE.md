@@ -49,10 +49,18 @@ SSDPK-orgin/
 │   └── mail-helpers.js        ← Email HTML builders
 ├── i18n/                      ← Locale JSON files (en, ta, hi, te, kn, ml)
 ├── assets/                    ← All static media, served from /assets/...
+│   ├── brand/                 ← logo.jpg|avif|webp, favicon-16/32.png,
+│   │                          #   apple-touch-icon.png, share-image.jpg
 │   ├── images/                ← Site images (maha_periyava.png, sathya_sai_baba.png)
 │   ├── quotes/                ← Optimized daily-blessings images (was image_for_quote/)
 │   ├── audio/                 ← Audio assets
 │   └── video/                 ← Video assets
+├── meta/                      ← Crawler / browser metadata (rewritten to root URLs)
+│   ├── robots.txt             ← Served at /robots.txt
+│   ├── sitemap.xml            ← Legacy static copy (live /sitemap.xml → api/sitemap.js)
+│   ├── feed.xml               ← RSS feed, served at /feed.xml
+│   ├── site.webmanifest       ← PWA manifest, served at /site.webmanifest
+│   └── llms.txt               ← LLM-readable site summary, served at /llms.txt
 ├── tests/                     ← Vitest test suite (224 tests)
 │   └── setup.js               ← Test env shim (localStorage under Node 22+)
 ├── scripts/                   ← Maintenance scripts (e.g. purge-vercel-cache.js)
@@ -70,21 +78,15 @@ SSDPK-orgin/
 │   └── requirements.txt       ← Python dependencies for the bot
 ├── db/
 │   └── supabase_donations.sql ← Donations schema (public reference)
-├── logo.jpg                   ← Primary trust logo (also .avif / .webp)
-├── share-image.jpg            ← Open Graph / social share image
-├── favicon-16.png             ← Browser favicon
-├── favicon-32.png             ← Browser favicon
-├── apple-touch-icon.png       ← Mobile home-screen icon
-└── llms.txt                   ← LLM-readable site summary
 ```
 
-### Why some files stay in the project root
+### Public URLs never moved
 
-Brand images (`logo.*`, `favicon-*`, `apple-touch-icon.png`, `share-image.jpg`) and
-crawler files (`robots.txt`, `sitemap.xml`, `feed.xml`, `site.webmanifest`, `llms.txt`)
-remain at the root on purpose: they are requested at fixed root URLs by browsers,
-iOS home-screen shortcuts, crawlers and social-card caches, so moving them would
-break `og:image` URLs and cached previews.
+Browsers, crawlers and social-card caches request some files at fixed paths
+(`/robots.txt`, `/feed.xml`, `/site.webmanifest`, `/llms.txt`, `/logo.jpg`,
+`/favicon-32.png`, `/share-image.jpg`, …). The files now live in `meta/` and
+`assets/brand/`, and `vercel.json` rewrites the original paths onto them, so
+every published URL keeps working while the repository root stays clean.
 
 ---
 

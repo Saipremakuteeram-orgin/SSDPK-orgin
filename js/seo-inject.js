@@ -8,7 +8,7 @@
   }
   function injectEventJsonLd(evt){
     if(!evt) return;
-    const data={ "@context":"https://schema.org", "@type":"Event", name:evt.title, startDate:evt.date, location:{ "@type":"Place", name: evt.venue||'Sri Sai Brindhavan' }, image: evt.image||'https://saidharmasamrakshanapremakuteeram.qzz.io/share-image.jpg', description: evt.description||'', organizer:{ "@type":"Organization", name:"Sri Sai Dharma Samrakshana Prema Kuteeram", url:"https://saidharmasamrakshanapremakuteeram.qzz.io/" } };
+    const data={ "@context":"https://schema.org", "@type":"Event", name:evt.title, startDate:evt.date, location:{ "@type":"Place", name: evt.venue||'Sri Sai Brindhavan' }, image: evt.image||'https://saidharmasamrakshanapremakuteeram.qzz.io/assets/brand/share-image.jpg', description: evt.description||'', organizer:{ "@type":"Organization", name:"Sri Sai Dharma Samrakshana Prema Kuteeram", url:"https://saidharmasamrakshanapremakuteeram.qzz.io/" } };
     let s=document.createElement('script'); s.type='application/ld+json'; s.textContent=JSON.stringify(data); document.head.appendChild(s);
   }
   function injectArticleJsonLd(d){

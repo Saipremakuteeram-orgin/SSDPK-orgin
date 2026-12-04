@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="logo.jpg" alt="Sathya Sai Prema Kuteeram" width="140" style="border-radius: 50%; box-shadow: 0 0 30px rgba(232, 149, 74, 0.4);">
+<img src="assets/brand/logo.jpg" alt="Sathya Sai Prema Kuteeram" width="140" style="border-radius: 50%; box-shadow: 0 0 30px rgba(232, 149, 74, 0.4);">
 
 # 🙏 Sri Sai Dharma Samrakshana Prema Kuteeram
 
@@ -120,24 +120,23 @@ SSDPK-orgin/
 ├── tests/              # Vitest test suite
 ├── docs/               # Plans, specs & SEO reports
 ├── assets/             # Static media served from /assets/...
+│   ├── brand/          # Logo, favicons, social share image
 │   ├── images/         # Site images
 │   ├── quotes/         # Daily-blessing quote images
 │   ├── audio/          # Audio assets
 │   └── video/          # Video assets
 ├── bot/                # Telegram bot service (bot.py + requirements.txt)
 ├── db/                 # supabase_donations.sql schema
-├── logo.jpg            # Trust logo (root URL used by social cards)
+├── meta/               # robots.txt, feed.xml, site.webmanifest, llms.txt
+│                       #   (rewritten to their original root URLs)
 ├── vercel.json         # Vercel routing config
 ├── package.json        # Dependencies & scripts
 ├── vitest.config.mjs   # Vitest config
 ├── .gitignore
 ├── README.md           # This file
 ├── STRUCTURE.md        # Project directory structure
-├── db/supabase_donations.sql  # Donations schema
-├── favicon-16.png      # Browser favicon
-├── favicon-32.png      # Browser favicon
-├── apple-touch-icon.png # Mobile icon
-└── llms.txt            # LLM-readable site summary
+├── package-lock.json   # Dependency lockfile
+└── .github/            # CI workflows
 ```
 
 ---

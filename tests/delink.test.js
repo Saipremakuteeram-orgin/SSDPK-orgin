@@ -37,7 +37,7 @@ function collectFiles(dir, exts) {
 
 const htmlFiles = collectFiles(join(ROOT, 'pages'), new Set(['.html']));
 const jsonFiles = collectFiles(join(ROOT, 'i18n'), new Set(['.json']));
-const textFiles = [join(ROOT, 'llms.txt')];
+const textFiles = [join(ROOT, 'meta', 'llms.txt')];
 const allFiles = [...htmlFiles, ...jsonFiles, ...textFiles];
 
 describe('delink content guard', () => {
