@@ -2,7 +2,7 @@
 (function() {
   'use strict';
 
-  var DEFAULT_THUMB = 'images/sathya_sai_baba.png';
+  var DEFAULT_THUMB = '/assets/images/sathya_sai_baba.png';
 
   function escapeHtml(str) {
     return String(str == null ? '' : str)
@@ -36,7 +36,7 @@
     var url = String((message && message.thumbnail_url) || '').trim();
     var thumbWidth = 200;
     var thumbHeight = 200;
-    var defaultThumb = 'images/sathya_sai_baba.png';
+    var defaultThumb = '/assets/images/sathya_sai_baba.png';
     if (isTelegramEmbedUrl(url)) {
       return '<iframe class="discourse-thumb" src="' + escapeHtml(url) + '" title="' + escapeHtml(message.title || '') + '" loading="lazy" allowfullscreen width="' + thumbWidth + '" height="' + thumbHeight + '"></iframe>';
     }

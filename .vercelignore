@@ -4,6 +4,8 @@ docs/
 graphify-out/
 graphify-tool/
 tests/
+bot/
+db/
 .superpowers/
 .worktrees/
 .github/

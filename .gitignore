@@ -39,7 +39,7 @@ encrypt_secret.py
 
 # ── Database Schemas (CONFIDENTIAL) ─────────────────────────
 *.sql
-!supabase_donations.sql
+!db/supabase_donations.sql
 supabase_setup.sql
 telegram_storage_schema.sql
 

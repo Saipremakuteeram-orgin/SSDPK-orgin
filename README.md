@@ -118,18 +118,22 @@ SSDPK-orgin/
 │   └── mail-helpers.js
 ├── i18n/               # Locale JSON files
 ├── tests/              # Vitest test suite
-├── docs/               # Plans & design specs
-├── images/             # Site images & assets
-├── image_for_quote/    # Quote background images
-├── audio/              # Audio assets
-├── logo.jpg            # Trust logo
+├── docs/               # Plans, specs & SEO reports
+├── assets/             # Static media served from /assets/...
+│   ├── images/         # Site images
+│   ├── quotes/         # Daily-blessing quote images
+│   ├── audio/          # Audio assets
+│   └── video/          # Video assets
+├── bot/                # Telegram bot service (bot.py + requirements.txt)
+├── db/                 # supabase_donations.sql schema
+├── logo.jpg            # Trust logo (root URL used by social cards)
 ├── vercel.json         # Vercel routing config
 ├── package.json        # Dependencies & scripts
 ├── vitest.config.mjs   # Vitest config
 ├── .gitignore
 ├── README.md           # This file
 ├── STRUCTURE.md        # Project directory structure
-├── supabase_donations.sql  # Donations schema
+├── db/supabase_donations.sql  # Donations schema
 ├── favicon-16.png      # Browser favicon
 ├── favicon-32.png      # Browser favicon
 ├── apple-touch-icon.png # Mobile icon

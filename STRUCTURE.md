@@ -48,9 +48,11 @@ SSDPK-orgin/
 │   ├── razorpay-helpers.js    ← Razorpay checkout helpers
 │   └── mail-helpers.js        ← Email HTML builders
 ├── i18n/                      ← Locale JSON files (en, ta, hi, te, kn, ml)
-├── audio/                     ← Audio assets
-├── images/                    ← High-res images
-├── image_for_quote/           ← Optimized daily-blessings images
+├── assets/                    ← All static media, served from /assets/...
+│   ├── images/                ← Site images (maha_periyava.png, sathya_sai_baba.png)
+│   ├── quotes/                ← Optimized daily-blessings images (was image_for_quote/)
+│   ├── audio/                 ← Audio assets
+│   └── video/                 ← Video assets
 ├── tests/                     ← Vitest test suite (224 tests)
 │   └── setup.js               ← Test env shim (localStorage under Node 22+)
 ├── scripts/                   ← Maintenance scripts (e.g. purge-vercel-cache.js)
@@ -63,9 +65,11 @@ SSDPK-orgin/
 ├── .gitignore                 ← Git exclusion patterns
 ├── README.md                  ← Project overview
 ├── STRUCTURE.md               ← This file
-├── bot.py                     ← Telegram bot service (runs outside Vercel)
-├── bot-requirements.txt       ← Python dependencies for bot.py
-├── supabase_donations.sql     ← Donations schema (public reference)
+├── bot/
+│   ├── bot.py                 ← Telegram bot service (runs outside Vercel)
+│   └── requirements.txt       ← Python dependencies for the bot
+├── db/
+│   └── supabase_donations.sql ← Donations schema (public reference)
 ├── logo.jpg                   ← Primary trust logo (also .avif / .webp)
 ├── share-image.jpg            ← Open Graph / social share image
 ├── favicon-16.png             ← Browser favicon
@@ -73,6 +77,14 @@ SSDPK-orgin/
 ├── apple-touch-icon.png       ← Mobile home-screen icon
 └── llms.txt                   ← LLM-readable site summary
 ```
+
+### Why some files stay in the project root
+
+Brand images (`logo.*`, `favicon-*`, `apple-touch-icon.png`, `share-image.jpg`) and
+crawler files (`robots.txt`, `sitemap.xml`, `feed.xml`, `site.webmanifest`, `llms.txt`)
+remain at the root on purpose: they are requested at fixed root URLs by browsers,
+iOS home-screen shortcuts, crawlers and social-card caches, so moving them would
+break `og:image` URLs and cached previews.
 
 ---
 

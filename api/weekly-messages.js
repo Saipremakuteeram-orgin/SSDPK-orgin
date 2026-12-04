@@ -118,7 +118,7 @@ if (!sent.ok) {
       // Specific diagnosis for the most common 502 causes:
       if (mediaErr.message && mediaErr.message.includes('Bucket not found')) {
         return res.status(502).json({ 
-          error: 'Storage bucket `weekly-messages` not found. Run the SQL migration in supabase_donations.sql (lines 98-115).' 
+          error: 'Storage bucket `weekly-messages` not found. Run the SQL migration in db/supabase_donations.sql (lines 98-115).' 
         });
       }
       if (mediaErr.message && mediaErr.message.includes('PGRST301')) {
