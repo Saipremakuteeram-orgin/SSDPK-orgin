@@ -4,16 +4,6 @@
    All rights reserved.
    ============================================================= */
 
-@font-face {
-  font-family: 'ComicSansMS3';
-  src: url('https://db.onlinewebfonts.com/t/15fbe4ccea5683707815c9aa9cf71a46.woff2') format('woff2'),
-       url('https://db.onlinewebfonts.com/t/15fbe4ccea5683707815c9aa9cf71a46.woff') format('woff'),
-       url('https://db.onlinewebfonts.com/t/15fbe4ccea5683707815c9aa9cf71a46.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
 /* ── Sacred Color Palette ─────────────────────────────────── */
 :root {
   --divine-gold:      oklch(72% 0.14 85);
@@ -27,9 +17,9 @@
   --divine-sacred:    oklch(45% 0.15 145);
   --divine-deep:      oklch(18% 0.015 300);
 
-  --font-sacred:  'ComicSansMS3', 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive;
-  --font-devotion: 'ComicSansMS3', 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive;
-  --font-sanskrit: 'ComicSansMS3', 'Comic Sans MS', cursive;
+  --font-sacred:  system-ui, 'Segoe UI', Arial, sans-serif;
+  --font-devotion: system-ui, 'Segoe UI', Arial, sans-serif;
+  --font-sanskrit: system-ui, 'Segoe UI', Arial, sans-serif;
 
   --glow-gold:  0 0 20px oklch(72% 0.14 85 / 0.3), 0 0 40px oklch(72% 0.14 85 / 0.15);
   --glow-saffron: 0 0 20px oklch(65% 0.17 55 / 0.3), 0 0 40px oklch(65% 0.17 55 / 0.15);

@@ -15,7 +15,44 @@
     "heroTitle": "साथ्य साई प्रेमा लीरम",
     "heroSubtitle": "आत्मless सेवा, सार्वत्रिक प्रेम, और श्री साथ्य साई बाबा की शिक्षाओं के लिए एक आध्यात्मिक विश्वास।",
     "learnMore": "और जानें",
-    "supportMission": "हमारे मिशन के समर्थन"
+    "supportMission": "हमारे मिशन के समर्थन",
+    "trustB": {
+      "name": "Sri Maha Periyava Dharma Samrakshana Prema Kuteeram Trust",
+      "tagline": "दैनिक प्रार्थना, अनुशासन, आध्यात्मिक शिक्षा, सेवा, करुणा और सामाजिक कल्याण के माध्यम से धर्म को जीवन शैली के रूप में निभाना, सुरक्षित करना और अभ्यास करना।",
+      "objective1": "वैदिक शिक्षा एवं पाठशालाएँ",
+      "objective2": "मंदिर, पूजाएँ एवं पवित्र अनुष्ठान",
+      "objective3": "कल्याण एवं सेवा",
+      "objective4": "गोसंरक्षण एवं गौ-कल्याण",
+      "objective5": "विरासत एवं प्रसार",
+      "trustee1": "Shri Dr. K. Chandrasekaran (1st Managing Trustee)",
+      "trustee2": "S.Govindaraj",
+      "trustee3": "K.P. Hariharan",
+      "trustee4": "R.Niranjan",
+      "trustee5": "Smt H.Nithya",
+      "contactEmail": "srisaipremakuteeram@gmail.com",
+      "contactPhone": "99947 66383",
+      "objective1Text": "वैदिक शिक्षा, पाठशालाओं, छात्रों, विद्वानों और शिक्षकों की रक्षा और विकास करना।",
+      "objective2Text": "यज्ञ, हवन, पूजा, भजन, पारायण, सत्संग, अराधना महोत्सव और जयंती।",
+      "objective3Text": "अन्नदान, प्रसाद, नारायण भोजन, सेवा और बुजुर्गों तथा जरूरतमंदों के लिए सहायता।",
+      "objective4Text": "गोशालाएँ, पशुपालन, देशी नस्लें और पर्यावरण-अनुकूल गौ-उत्पाद।",
+      "objective5Text": "धर्म, संस्कृति और विरासत की रक्षा; आध्यात्मिक सामग्री बनाना और साझा करना।"
+    },
+    "shared": {
+      "aboutTitle": "हमारे बारे में",
+      "aboutText": "ट्रस्ट की पृष्ठभूमि, दर्शन और मार्गदर्शक सिद्धांत।",
+      "trusteesTitle": "ट्रस्टी",
+      "trusteesText": "हमारे मिशन का मार्गदर्शन करने वाले ट्रस्टी बोर्ड से मिलें।",
+      "galleryTitle": "गैलरी",
+      "galleryText": "हमारी घटनाओं, सेवा गतिविधियों और सामुदायिक आयोजनों के पल।",
+      "eventsTitle": "आयोजन",
+      "eventsText": "आगामी भजन, उत्सव और सामुदायिक कार्यक्रम।",
+      "discourseTitle": "प्रवचन",
+      "discourseText": "स्वामी की साप्ताहिक शिक्षाएँ — सुनें, देखें या पढ़ें।",
+      "sevaTitle": "सेवा",
+      "sevaText": "हमारी सेवा पहल को टिकाए रखने वाली एकमुश्त और मासिक योगदान।",
+      "contactTitle": "संपर्क",
+      "contactText": "सहायता, स्वयंसेवा या प्रश्नों के लिए हमसे संपर्क करें।"
+    }
   },
   "about": {
     "pageTitle": "हमारी गतिविधियाँ",
@@ -46,7 +83,7 @@
   },
   "seva": {
     "title": "सेवा",
-    "subtitle": "योगदान \u00b7 भागीदारी \u00b7 सहयोग",
+    "subtitle": "योगदान · भागीदारी · सहयोग",
     "tabOnce": "एकमुश्त सेवा",
     "tabQr": "QR सेवा",
     "tabAuto": "मासिक सेवा",
@@ -114,7 +151,9 @@
   "footer": {
     "email": "ईमेल: info@sathyasaipremakuterram.org",
     "phone": "फ़ोन: +91-XXXXXXXXXX",
-    "copyright": "श्री साई धर्म सम्रक्षण प्रेमा कुटीरम पब्लिक चैरिटेबल ट्रस्ट द्वारा सभी अधिकार उर्जा।"
+    "copyright": "श्री साई धर्म सम्रक्षण प्रेमा कुटीरम पब्लिक चैरिटेबल ट्रस्ट द्वारा सभी अधिकार उर्जा।",
+    "trustNames": "Sri Sai Dharma Samrakshana Prema Kuteeram और Sri Maha Periyava Dharma Samrakshana Prema Kuteeram Trust",
+    "trustDeedLink": "ट्रस्ट डीड"
   },
   "translate": {
     "label": "तमिल में अनूदित करें",
@@ -125,5 +164,13 @@
   "discourse": {
     "pageTitle": "साप्ताहिक प्रवचन",
     "pageSubtitle": "स्वामी की साप्ताहिक शिक्षाएँ — सुनें, देखें, या पढ़ें।"
+  },
+  "trustDeed": {
+    "registrationNumber": "R/Pallavaram/Book-4/209/2026",
+    "registrationDate": "09/10/2026",
+    "officeAddress": "Flat No 102, 1st Floor, Livedge Life Apartment, No.4/3, Kamala Street, Nehru Nagar, Chromepet, Chennai - 600 044",
+    "corpus": "Rs.1,000 only",
+    "indemnity": "इस डीड में क्षतिपूर्ति खंड है।",
+    "dissolution": "विघटन: पहले दायित्वों का निपटान होगा, फिर शेष संपत्ति पूर्व आयुक्त की अनुमति से समान ट्रस्टों को जाएगी।"
   }
 }

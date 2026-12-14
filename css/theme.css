@@ -1,19 +1,14 @@
-@font-face {
-  font-family: 'ComicSansMS3';
-  src: url('https://db.onlinewebfonts.com/t/15fbe4ccea5683707815c9aa9cf71a46.woff2') format('woff2'),
-       url('https://db.onlinewebfonts.com/t/15fbe4ccea5683707815c9aa9cf71a46.woff') format('woff'),
-       url('https://db.onlinewebfonts.com/t/15fbe4ccea5683707815c9aa9cf71a46.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
 /* ========================================
    Sathya Sai Trust — Theme
    Direction: 3D Morph & Glass Neon
    ======================================== */
 
 :root {
+  --divine-gold: oklch(72% 0.14 85);
+  --divine-saffron: oklch(65% 0.17 55);
+  --divine-maroon: oklch(35% 0.12 15);
+  --divine-ivory: oklch(99% 0.003 80);
+
   /* Premium Light Pastel Saffron Palette */
   --bg:      oklch(98% 0.01 55);         /* Very light warm cream/saffron tint */
   --surface: oklch(100% 0.005 55 / 0.7); /* Clean light semi-transparent surface */
@@ -35,9 +30,9 @@
   --shadow-md: 0 8px 32px oklch(20% 0.02 45 / 0.08), 0 0 15px oklch(62% 0.16 50 / 0.08);
   --max-width: 1200px;
   --nav-height: 64px;
-  --font-display: 'ComicSansMS3', 'Comic Sans MS', cursive;
-  --font-body:    'ComicSansMS3', 'Comic Sans MS', cursive;
-  --font-heading: 'ComicSansMS3', 'Comic Sans MS', cursive;
+  --font-display: system-ui, 'Segoe UI', Arial, sans-serif;
+  --font-body:    system-ui, 'Segoe UI', Arial, sans-serif;
+  --font-heading: system-ui, 'Segoe UI', Arial, sans-serif;
 }
 
 /* ---- Reset ---- */

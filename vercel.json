@@ -33,6 +33,8 @@
     { "source": "/terms.html", "destination": "/pages/terms" },
     { "source": "/contact", "destination": "/pages/contact" },
     { "source": "/contact.html", "destination": "/pages/contact" },
+    { "source": "/trust-deed", "destination": "/pages/trust-deed" },
+    { "source": "/trust-deed.html", "destination": "/pages/trust-deed" },
     { "source": "/sitemap.xml", "destination": "/api/sitemap.js" },
     { "source": "/robots.txt", "destination": "/meta/robots.txt" },
     { "source": "/feed.xml", "destination": "/meta/feed.xml" },
@@ -72,7 +74,7 @@
         { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://checkout.razorpay.com https://cdn.razorpay.com https://api.stripe.com https://static.cloudflareinsights.com https://vercel.live; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://db.onlinewebfonts.com; img-src 'self' data: blob: https://zkzotagctwqthxypczej.supabase.co; font-src 'self' data: https://db.onlinewebfonts.com; connect-src 'self' https://zkzotagctwqthxypczej.supabase.co https://api.razorpay.com https://checkout.razorpay.com https://api.stripe.com; frame-src https://checkout.razorpay.com https://api.stripe.com https://vercel.live; media-src 'self' https://zkzotagctwqthxypczej.supabase.co blob:" }
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://checkout.razorpay.com https://cdn.razorpay.com https://api.stripe.com https://static.cloudflareinsights.com https://vercel.live; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; img-src 'self' data: blob: https://zkzotagctwqthxypczej.supabase.co; font-src 'self' data:; connect-src 'self' https://zkzotagctwqthxypczej.supabase.co https://api.razorpay.com https://checkout.razorpay.com https://api.stripe.com; frame-src https://checkout.razorpay.com https://api.stripe.com https://vercel.live; media-src 'self' https://zkzotagctwqthxypczej.supabase.co blob:" }
       ]
     }
   ]

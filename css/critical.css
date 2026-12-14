@@ -1,4 +1,4 @@
-:root{--divine-gold:oklch(72% 0.14 85);--divine-saffron:oklch(65% 0.17 55);--divine-maroon:oklch(35% 0.12 15);--divine-ivory:oklch(99% 0.003 80);--accent:oklch(62% 0.16 50);--fg:oklch(20% 0.015 45);--muted:oklch(50% 0.02 45);--surface:oklch(100% 0.005 55 / 0.7);--border:oklch(92% 0.02 55);--font-sacred:'ComicSansMS3','Comic Sans MS',cursive;--font-devotion:'ComicSansMS3','Comic Sans MS',cursive}
+:root{--divine-gold:oklch(72% 0.14 85);--divine-saffron:oklch(65% 0.17 55);--divine-maroon:oklch(35% 0.12 15);--divine-ivory:oklch(99% 0.003 80);--bg:oklch(98% 0.01 55);--surface:oklch(100% 0.005 55 / 0.7);--fg:oklch(20% 0.015 45);--muted:oklch(50% 0.02 45);--border:oklch(92% 0.02 55);--accent:oklch(62% 0.16 50);--font-sacred:system-ui,'Segoe UI',Arial,sans-serif;--font-devotion:system-ui,'Segoe UI',Arial,sans-serif}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--font-devotion),sans-serif;background:var(--divine-ivory);color:var(--fg);line-height:1.6;-webkit-font-smoothing:antialiased;animation:pageReveal .5s ease}

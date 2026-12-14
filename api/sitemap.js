@@ -1,6 +1,6 @@
 // api/sitemap.js — dynamic sitemap, static fallack, 1h cache
 const BASE = 'https://saidharmasamrakshanapremakuteeram.qzz.io';
-const STATIC_PATHS = ['/','/about','/trustees','/gallery','/events','/discourse','/seva','/dashboard','/login','/signup','/contact','/privacy','/terms','/about.html'];
+const STATIC_PATHS = ['/','/about','/trustees','/gallery','/events','/discourse','/seva','/dashboard','/login','/signup','/contact','/privacy','/terms','/trust-deed','/about.html'];
 module.exports = async function handler(req,res){
   if(req.method !== 'GET') return res.status(405).send('Method not allowed');
   res.setHeader('Content-Type','application/xml');

@@ -46,6 +46,9 @@ telegram_storage_schema.sql
 # ── Quote Data & Scripts (CONFIDENTIAL) ─────────────────────
 quote/
 
+# ── Second Trust Source Material (CONFIDENTIAL) ─────────────
+2nd trust/
+
 # ── Internal Docs (CONFIDENTIAL) ────────────────────────────
 CHECKLIST.md
 IMPLEMENTATION.md

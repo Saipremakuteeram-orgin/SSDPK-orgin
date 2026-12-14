@@ -15,7 +15,44 @@
     "heroTitle": "ಸಾತ್ಯ ಸಾಈ ಪ್ರೇಮಾ ಕುಟೀರ್",
     "heroSubtitle": "ಅನಿವೇಶೀಯ ಸೇವೆ, ಸಾರ್ವತ್ರಿಕ ಪ್ರೀತಿ, ಮತ್ತು ಶ್ರೀ ಸಾತ್ಯ ಸಾಈ ಬಾಬಾದ ಬೋಧಗಳ ಒಂದು ಆಧ್ಯಾತ್ಮಿಕ ನಂಬಿಕೆ.",
     "learnMore": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ",
-    "supportMission": "ನಮ್ಮ ಸಂದೇಶಕ್ಕೆ ಬೆಂಬಲಿಸಿ"
+    "supportMission": "ನಮ್ಮ ಸಂದೇಶಕ್ಕೆ ಬೆಂಬಲಿಸಿ",
+    "trustB": {
+      "name": "Sri Maha Periyava Dharma Samrakshana Prema Kuteeram Trust",
+      "tagline": "ದೈನಂದಿನ ಪ್ರಾರ್ಥನೆ, ಶಿಸ್ತು, ಆಧ್ಯಾತ್ಮಿಕ ಶಿಕ್ಷಣ, ಸೇವೆ, ಕರುಣೆ ಮತ್ತು ಸಾಮಾಜಿಕ ಕಲ್ಯಾಣದ ಮೂಲಕ ಧರ್ಮವನ್ನು ಜೀವನ ಶೈಲಿಯಾಗಿ ಪಾಲಿಸುವುದು, ಪೋಷಿಸುವುದು ಮತ್ತು ಅಭ್ಯಾಸ ಮಾಡುವುದು.",
+      "objective1": "ವೇದ ಶಿಕ್ಷಣ & ಪಾಠಶಾಲೆಗಳು",
+      "objective2": "ದೇವಸ್ಥಾನಗಳು, ಪೂಜೆಗಳು & ಪವಿತ್ರ ಆಚರಣೆಗಳು",
+      "objective3": "ಕಲ್ಯಾಣ & ಸೇವೆ",
+      "objective4": "ಗೋಸಂರಕ್ಷಣೆ & ಹಸು ಕಲ್ಯಾಣ",
+      "objective5": "ಪರಂಪರೆ & ವ್ಯಾಪ್ತಿ",
+      "trustee1": "Shri Dr. K. Chandrasekaran (1st Managing Trustee)",
+      "trustee2": "S.Govindaraj",
+      "trustee3": "K.P. Hariharan",
+      "trustee4": "R.Niranjan",
+      "trustee5": "Smt H.Nithya",
+      "contactEmail": "srisaipremakuteeram@gmail.com",
+      "contactPhone": "99947 66383",
+      "objective1Text": "ವೇದ ಶಿಕ್ಷಣ, ಪಾಠಶಾಲೆಗಳು, ವಿದ್ಯಾರ್ಥಿಗಳು, ವಿದ್ವಾಂಸರು ಮತ್ತು ಶಿಕ್ಷಕರನ್ನು ಸಂರಕ್ಷಿಸಿ ಬೆಳೆಸುವುದು.",
+      "objective2Text": "ಯಾಗಗಳು, ಹೋಮಗಳು, ಪೂಜೆಗಳು, ಭಜನೆಗಳು, ಪಾರಾಯಣಗಳು, ಸತ್ಸಂಗಗಳು, ಅರಾಧನಾ ಮಹೋತ್ಸವಗಳು ಮತ್ತು ಜಯಂತಿ.",
+      "objective3Text": "ಅನ್ನದಾನ, ಪ್ರಸಾದ, ನಾರಾಯಣ ಆಹಾರ, ಸೇವೆ ಮತ್ತು ಹಿರಿಯರು ಮತ್ತು ಅಗತ್ಯವಿರುವವರಿಗೆ ಬೆಂಬಲ.",
+      "objective4Text": "ಗೋಶಾಲೆಗಳು, ಜಾನುವಾರು ಸಂರಕ್ಷಣೆ, ದೇಶೀಯ ತಳಿಗಳು ಮತ್ತು ಪರಿಸರ-ಸ್ನೇಹಿ ಹಸು ಉತ್ಪನ್ನಗಳು.",
+      "objective5Text": "ಧರ್ಮ, ಸಂಸ್ಕೃತಿ ಮತ್ತು ಪರಂಪರೆಯನ್ನು ಸಂರಕ್ಷಿಸುವುದು; ಆಧ್ಯಾತ್ಮಿಕ ವಿಷಯವನ್ನು ರಚಿಸಿ ಹಂಚಿಕೊಳ್ಳುವುದು."
+    },
+    "shared": {
+      "aboutTitle": "ನಮ್ಮ ಬಗ್ಗೆ",
+      "aboutText": "ಟ್ರಸ್ಟ್ ಹಿನ್ನೆಲೆ, ತತ್ವಶಾಸ್ತ್ರ ಮತ್ತು ಮಾರ್ಗದರ್ಶಕ ತತ್ವಗಳು.",
+      "trusteesTitle": "ಟ್ರಸ್ಟಿಗಳು",
+      "trusteesText": "ನಮ್ಮ ಧ್ಯೇಯವನ್ನು ನಡೆಸುವ ಟ್ರಸ್ಟಿಗಳ ಮಂಡಳಿಯನ್ನು ಭೇಟಿ ಮಾಡಿ.",
+      "galleryTitle": "ಗ್ಯಾಲರಿ",
+      "galleryText": "ನಮ್ಮ ಕಾರ್ಯಕ್ರಮಗಳು, ಸೇವಾ ಚಟುವಟಿಕೆಗಳು ಮತ್ತು ಸಮುದಾಯ ಸಭೆಗಳ ಕ್ಷಣಗಳು.",
+      "eventsTitle": "ಕಾರ್ಯಕ್ರಮಗಳು",
+      "eventsText": "ಮುಂಬರುವ ಭಜನೆಗಳು, ಉತ್ಸವಗಳು ಮತ್ತು ಸಮುದಾಯ ಕಾರ್ಯಕ್ರಮಗಳು.",
+      "discourseTitle": "ಪ್ರವಚನಗಳು",
+      "discourseText": "ಸ್ವಾಮಿಯ ವಾರದ ಬೋಧನೆಗಳು — ಕೇಳಿ, ನೋಡಿ ಅಥವಾ ಓದಿ.",
+      "sevaTitle": "ಸೇವೆ",
+      "sevaText": "ನಮ್ಮ ಸೇವಾ ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ನಿರ್ವಹಿಸುವ ಏಕಕಾಲಿಕ ಮತ್ತು ಮಾಸಿಕ ಕೊಡುಗೆಗಳು.",
+      "contactTitle": "ಸಂಪರ್ಕ",
+      "contactText": "ಸಹಾಯ, ಸ್ವಯಂಸೇವೆ ಅಥವಾ ಪ್ರಶ್ನೆಗಳಿಗಾಗಿ ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ."
+    }
   },
   "about": {
     "pageTitle": "ನಮ್ಮ ಸಕ್ರಿಯತೆಗಳು",
@@ -46,7 +83,7 @@
   },
   "seva": {
     "title": "ಸೇವೆ",
-    "subtitle": "ಕೊಡುಗೆ \u00b7 ಭಾಗವಹಿಸುವಿಕೆ \u00b7 ಬೆಂಬಲ",
+    "subtitle": "ಕೊಡುಗೆ · ಭಾಗವಹಿಸುವಿಕೆ · ಬೆಂಬಲ",
     "tabOnce": "ಒಮ್ಮೆ ಸೇವೆ",
     "tabQr": "QR ಸೇವೆ",
     "tabAuto": "ಮಾಸಿಕ ಸೇವೆ",
@@ -114,7 +151,9 @@
   "footer": {
     "email": "ಇಮೇಲ್: info@sathyasaipremakuterram.org",
     "phone": "ಫೋನ್: +91-XXXXXXXXXX",
-    "copyright": "ಶ್ರೀ ಸಾಈ ಧರ್ಮ ಸಮ್ರಕ್ಷಣ ಪ್ರೇಮಾ ಕುಟೀರ್ ಸಾರ್ವಜನಿಕ ಚಾರಿಟೇಬಲ್ ಟ್ರಸ್ಟ್ ನ ಎಲ್ಲಾ ಹಕ್ಕುಗಳು ಸ್ವಾಮ್ಯ."
+    "copyright": "ಶ್ರೀ ಸಾಈ ಧರ್ಮ ಸಮ್ರಕ್ಷಣ ಪ್ರೇಮಾ ಕುಟೀರ್ ಸಾರ್ವಜನಿಕ ಚಾರಿಟೇಬಲ್ ಟ್ರಸ್ಟ್ ನ ಎಲ್ಲಾ ಹಕ್ಕುಗಳು ಸ್ವಾಮ್ಯ.",
+    "trustNames": "Sri Sai Dharma Samrakshana Prema Kuteeram ಮತ್ತು Sri Maha Periyava Dharma Samrakshana Prema Kuteeram Trust",
+    "trustDeedLink": "ಟ್ರಸ್ಟ್ ಡೀಡ್"
   },
   "translate": {
     "label": "ತಮಿಳಿಗೆ ಅನುವಾದ ಮಾಡಿ",
@@ -125,5 +164,13 @@
   "discourse": {
     "pageTitle": "ಸಾಪ್ತಾಹಿಕ ಉಪದೇಶಗಳು",
     "pageSubtitle": "ಸ್ವಾಮಿಯವರ ಸಾಪ್ತಾಹಿಕ ಬೋಧನೆಗಳು — ಕೇಳಿ, ನೋಡಿ, ಅಥವಾ ಓದಿ."
+  },
+  "trustDeed": {
+    "registrationNumber": "R/Pallavaram/Book-4/209/2026",
+    "registrationDate": "09/10/2026",
+    "officeAddress": "Flat No 102, 1st Floor, Livedge Life Apartment, No.4/3, Kamala Street, Nehru Nagar, Chromepet, Chennai - 600 044",
+    "corpus": "Rs.1,000 only",
+    "indemnity": "ಈ ಡೀಡ್‌ನಲ್ಲಿ ನಷ್ಟಪರಿಹಾರ ಷರತ್ತು ಇದೆ.",
+    "dissolution": "ವಿಚ್ಛೇದನೆ: ಮೊದಲು ಬಾಧ್ಯತೆಗಳನ್ನು ತೀರಿಸಲಾಗುತ್ತದೆ, ನಂತರ ಉಳಿದ ಆಸ್ತಿಗಳು ಮುಂಚಿತ ಆಯುಕ್ತರ ಅನುಮತಿಯೊಂದಿಗೆ ಸಮಾನ ಟ್ರಸ್ಟ್‌ಗಳಿಗೆ ಹೋಗುತ್ತವೆ."
   }
 }
