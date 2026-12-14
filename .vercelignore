@@ -12,3 +12,6 @@ db/
 video/
 .swp
 *.log
+2nd trust/
+.ai/
+AGENTS.md
