@@ -35,7 +35,14 @@
       "objective2Text": "യാഗങ്ങൾ, ഹോമങ്ങൾ, പൂജകൾ, ഭജനകൾ, പാരായണങ്ങൾ, സത്സംഗങ്ങൾ, അരാധനമഹോത്സവങ്ങൾ, ജയന്തി എന്നിവ.",
       "objective3Text": "അന്നദാനം, പ്രസാദം, നാരായണ ഭക്ഷണം, സേവ, വൃദ്ധരെയും ആവശ്യക്കാരെയും സഹായിക്കുക.",
       "objective4Text": "ഗോശാലകൾ, കന്നുകാലി പരിപാലനം, ദേശീയ ഇനങ്ങൾ, പരിസ്ഥിതി-സൗഹൃദ പശു ഉത്പന്നങ്ങൾ.",
-      "objective5Text": "ധർമ്മം, സംസ്കാരം, പാരമ്പര്യം സംരക്ഷിക്കുക; ആത്മീയ ഉള്ളടക്കം സൃഷ്ടിച്ച് പങ്കുവയ്ക്കുക."
+      "objective5Text": "ധർമ്മം, സംസ്കാരം, പാരമ്പര്യം സംരക്ഷിക്കുക; ആത്മീയ ഉള്ളടക്കം സൃഷ്ടിച്ച് പങ്കുവയ്ക്കുക.",
+      "regLabel": "രജിസ്ട്രേഷൻ നമ്പർ",
+      "dateLabel": "രജിസ്ട്രേഷൻ തീയതി",
+      "settlorLabel": "സ്ഥാപകൻ",
+      "trusteesLabel": "ട്രസ്റ്റി ബോർഡ്",
+      "objectivesLabel": "ലക്ഷ്യങ്ങൾ",
+      "officeLabel": "ഓഫീസ്",
+      "contactLabel": "ബന്ധപ്പെടുക"
     },
     "shared": {
       "aboutTitle": "ഞങ്ങളെക്കുറിച്ച്",
@@ -52,6 +59,24 @@
       "sevaText": "നമ്മുടെ സേവാ പദ്ധതികളെ നിലനിർത്തുന്ന ഒറ്റത്തവണയുള്ളയും മാസംതോറുമുള്ളയും സംഭാവനകൾ.",
       "contactTitle": "സമ്പർക്കം",
       "contactText": "സഹായത്തിനും സ്വയംസേവനത്തിനും ചോദ്യങ്ങൾക്കും ഞങ്ങളെ ബന്ധപ്പെടുക."
+    },
+    "umbrella": {
+      "eyebrow": "ഒരേ കുടയ്ക്കു കീഴിൽ · രണ്ട് ട്രസ്റ്റുകൾ",
+      "tagline": "രണ്ട് ദാനപ്രവർത്തന ട്രസ്റ്റുകൾ, ധർമ്മം, സേവ എന്നിവയിലും സമൂഹക്ഷേമത്തിലും പൊതുവായ പ്രതിബദ്ധത."
+    },
+    "trustA": {
+      "name": "Sri Sai Dharma Samrakshana Prema Kuteeram",
+      "tagline": "സ്വാർഥരഹിത സേവ, സാർവത്രിക സ്നേഹം, സമൂഹ നിർമ്മാണം എന്നിവയ്ക്ക് സമർപ്പിച്ച രജിസ്റ്റർ ചെയ്ത ദാനപ്രവർത്തന ട്രസ്റ്റ്.",
+      "regLabel": "രജിസ്ട്രേഷൻ നമ്പർ",
+      "regValue": "PENDING — registration details to be provided",
+      "dateLabel": "രജിസ്ട്രേഷൻ തീയതി",
+      "dateValue": "PENDING — registration details to be provided",
+      "trusteesLabel": "ട്രസ്റ്റി ബോർഡ്",
+      "trusteesValue": "Shri S. Govindaraj, Sri Sai Prakash, Sri Sathyamoorthy, Dr. Sri Chandrasekaran, Sri Hariharan, Sri Prem Sai, Sri Amarnath, Mrs. Sridevi Sairam, Dr. Srividya Sairam, Sri Sathyanarayanan Sairam, Mrs. Nithya Hariharan, Sri Prasad Sairam, Sri Darshan Sairam",
+      "officeLabel": "ഓഫീസ്",
+      "officeValue": "സമുദായ കേന്ദ്രങ്ങൾ: Sri Sai Brindhavan, Sri Kanchi Prema Illam",
+      "contactLabel": "ബന്ധപ്പെടുക",
+      "contactValue": "info@sathyasaipremakuterram.org · +91-XXXXXXXXXX"
     }
   },
   "about": {
@@ -172,5 +197,25 @@
     "corpus": "Rs.1,000 only",
     "indemnity": "ഈ ഡീഡിൽ നഷ്ടപരിഹാര വകുപ്പ് ഉണ്ട്.",
     "dissolution": "ഘടനം: ആദ്യം ബാധ്യതകൾ തീർക്കപ്പെടും, പിന്നീട് ബാക്കി സ്വത്തുക്കൾ മുൻകൂട്ടി കമ്മീഷണർ അനുമതിയോടെ സമാന ട്രസ്റ്റുകൾക്ക് പോകും."
+  },
+  "bank": {
+    "accountHolder": "അക്കൗണ്ട് ഉടമ",
+    "accountNumber": "അക്കൗണ്ട് നമ്പർ",
+    "ifsc": "IFSC",
+    "bankBranch": "ബാങ്ക് & ശാഖ",
+    "giveOnline": "ഓൺലൈനിൽ നൽകുക",
+    "scanToPay": "സ്കാൻ ചെയ്ത് പണമടയ്ക്കുക",
+    "trustA": {
+      "holder": "PENDING — account holder to be provided",
+      "number": "PENDING-ACCOUNT-NUMBER",
+      "ifsc": "PENDING-IFSC",
+      "bankBranch": "PENDING — bank & branch to be provided"
+    },
+    "trustB": {
+      "holder": "PENDING — account holder to be provided",
+      "number": "PENDING-ACCOUNT-NUMBER",
+      "ifsc": "PENDING-IFSC",
+      "bankBranch": "PENDING — bank & branch to be provided"
+    }
   }
 }

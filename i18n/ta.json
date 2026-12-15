@@ -35,7 +35,14 @@
       "objective2Text": "யாகங்கள், ஹோமங்கள், பூஜைகள், பஜனைகள், பாராயணங்கள், சத்சங்கங்கள், அராதனா மகோத்ஸவங்கள் மற்றும் ஜெயந்தி.",
       "objective3Text": "அன்னதானம், பிரசாதம், நாராயண உணவு, சேவை மற்றும் முதியோர், தேவைப்படுவோருக்கு உதவி.",
       "objective4Text": "கோசாலைகள், கால்நடை பராமரிப்பு, சொந்த இனங்கள் மற்றும் சுற்றுச்சூழல் நட்பு பசுப் பொருட்கள்.",
-      "objective5Text": "தர்மம், கலாச்சாரம் மற்றும் பாரம்பரியத்தைப் பாதுகாத்தல்; ஆன்மீக உள்ளடக்கத்தை உருவாக்கிப் பகிர்தல்."
+      "objective5Text": "தர்மம், கலாச்சாரம் மற்றும் பாரம்பரியத்தைப் பாதுகாத்தல்; ஆன்மீக உள்ளடக்கத்தை உருவாக்கிப் பகிர்தல்.",
+      "regLabel": "பதிவு எண்",
+      "dateLabel": "பதிவு தேதி",
+      "settlorLabel": "நிறுவனர்",
+      "trusteesLabel": "அறக்கட்டளை நிர்வாகிகள்",
+      "objectivesLabel": "நோக்கங்கள்",
+      "officeLabel": "அலுவலகம்",
+      "contactLabel": "தொடர்பு"
     },
     "shared": {
       "aboutTitle": "எங்களைப் பற்றி",
@@ -52,6 +59,24 @@
       "sevaText": "நம் சேவை முயற்சிகளைத் தாங்கும் ஒருமுறை மற்றும் மாதாந்திர பங்களிப்புகள்.",
       "contactTitle": "தொடர்பு",
       "contactText": "ஆதரவு, தன்னார்வப் பணி அல்லது கேள்விகளுக்கு எங்களைத் தொடர்பு கொள்ளுங்கள்."
+    },
+    "umbrella": {
+      "eyebrow": "ஒரே குடையின் கீழ் · இரு அறக்கட்டளைகள்",
+      "tagline": "இரு அறக்கட்டளைகள், தர்மம், சேவை மற்றும் சமூக நலன் என்ற பொதுவான அர்ப்பணிப்பு."
+    },
+    "trustA": {
+      "name": "Sri Sai Dharma Samrakshana Prema Kuteeram",
+      "tagline": "தன்னலமற்ற சேவை, பிரபஞ்ச அன்பு மற்றும் சமூகக் கட்டமைப்புக்கு அர்ப்பணிக்கப்பட்ட பதிவுபெற்ற அறக்கட்டளை.",
+      "regLabel": "பதிவு எண்",
+      "regValue": "PENDING — registration details to be provided",
+      "dateLabel": "பதிவு தேதி",
+      "dateValue": "PENDING — registration details to be provided",
+      "trusteesLabel": "அறக்கட்டளை நிர்வாகிகள்",
+      "trusteesValue": "Shri S. Govindaraj, Sri Sai Prakash, Sri Sathyamoorthy, Dr. Sri Chandrasekaran, Sri Hariharan, Sri Prem Sai, Sri Amarnath, Mrs. Sridevi Sairam, Dr. Srividya Sairam, Sri Sathyanarayanan Sairam, Mrs. Nithya Hariharan, Sri Prasad Sairam, Sri Darshan Sairam",
+      "officeLabel": "அலுவலகம்",
+      "officeValue": "சமூக மையங்கள்: Sri Sai Brindhavan மற்றும் Sri Kanchi Prema Illam",
+      "contactLabel": "தொடர்பு",
+      "contactValue": "info@sathyasaipremakuterram.org · +91-XXXXXXXXXX"
     }
   },
   "about": {
@@ -172,5 +197,25 @@
     "corpus": "Rs.1,000 only",
     "indemnity": "இந்த ஆவணத்தில் இழப்பீட்டுப் பிரிவு உள்ளது.",
     "dissolution": "கலைத்தல்: முதலில் பொறுப்புகள் தீர்க்கப்படும், பின்னர் மீதமுள்ள சொத்துகள் முன்கூட்டி ஆணையர் ஒப்புதலுடன் ஒத்த அறக்கட்டளைகளுக்குச் செல்லும்."
+  },
+  "bank": {
+    "accountHolder": "கணக்கு வைத்திருப்பவர்",
+    "accountNumber": "கணக்கு எண்",
+    "ifsc": "IFSC",
+    "bankBranch": "வங்கி & கிளை",
+    "giveOnline": "ஆன்லைனில் வழங்குங்கள்",
+    "scanToPay": "QR ஸ்கேன் செய்து செலுத்துங்கள்",
+    "trustA": {
+      "holder": "PENDING — account holder to be provided",
+      "number": "PENDING-ACCOUNT-NUMBER",
+      "ifsc": "PENDING-IFSC",
+      "bankBranch": "PENDING — bank & branch to be provided"
+    },
+    "trustB": {
+      "holder": "PENDING — account holder to be provided",
+      "number": "PENDING-ACCOUNT-NUMBER",
+      "ifsc": "PENDING-IFSC",
+      "bankBranch": "PENDING — bank & branch to be provided"
+    }
   }
 }

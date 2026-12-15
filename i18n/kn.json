@@ -35,7 +35,14 @@
       "objective2Text": "ಯಾಗಗಳು, ಹೋಮಗಳು, ಪೂಜೆಗಳು, ಭಜನೆಗಳು, ಪಾರಾಯಣಗಳು, ಸತ್ಸಂಗಗಳು, ಅರಾಧನಾ ಮಹೋತ್ಸವಗಳು ಮತ್ತು ಜಯಂತಿ.",
       "objective3Text": "ಅನ್ನದಾನ, ಪ್ರಸಾದ, ನಾರಾಯಣ ಆಹಾರ, ಸೇವೆ ಮತ್ತು ಹಿರಿಯರು ಮತ್ತು ಅಗತ್ಯವಿರುವವರಿಗೆ ಬೆಂಬಲ.",
       "objective4Text": "ಗೋಶಾಲೆಗಳು, ಜಾನುವಾರು ಸಂರಕ್ಷಣೆ, ದೇಶೀಯ ತಳಿಗಳು ಮತ್ತು ಪರಿಸರ-ಸ್ನೇಹಿ ಹಸು ಉತ್ಪನ್ನಗಳು.",
-      "objective5Text": "ಧರ್ಮ, ಸಂಸ್ಕೃತಿ ಮತ್ತು ಪರಂಪರೆಯನ್ನು ಸಂರಕ್ಷಿಸುವುದು; ಆಧ್ಯಾತ್ಮಿಕ ವಿಷಯವನ್ನು ರಚಿಸಿ ಹಂಚಿಕೊಳ್ಳುವುದು."
+      "objective5Text": "ಧರ್ಮ, ಸಂಸ್ಕೃತಿ ಮತ್ತು ಪರಂಪರೆಯನ್ನು ಸಂರಕ್ಷಿಸುವುದು; ಆಧ್ಯಾತ್ಮಿಕ ವಿಷಯವನ್ನು ರಚಿಸಿ ಹಂಚಿಕೊಳ್ಳುವುದು.",
+      "regLabel": "ನೋಂದಣಿ ಸಂಖ್ಯೆ",
+      "dateLabel": "ನೋಂದಣಿ ದಿನಾಂಕ",
+      "settlorLabel": "ಸ್ಥಾಪಕ",
+      "trusteesLabel": "ಟ್ರಸ್ಟಿಗಳ ಮಂಡಳಿ",
+      "objectivesLabel": "ಉದ್ದೇಶಗಳು",
+      "officeLabel": "ಕಚೇರಿ",
+      "contactLabel": "ಸಂಪರ್ಕ"
     },
     "shared": {
       "aboutTitle": "ನಮ್ಮ ಬಗ್ಗೆ",
@@ -52,6 +59,24 @@
       "sevaText": "ನಮ್ಮ ಸೇವಾ ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ನಿರ್ವಹಿಸುವ ಏಕಕಾಲಿಕ ಮತ್ತು ಮಾಸಿಕ ಕೊಡುಗೆಗಳು.",
       "contactTitle": "ಸಂಪರ್ಕ",
       "contactText": "ಸಹಾಯ, ಸ್ವಯಂಸೇವೆ ಅಥವಾ ಪ್ರಶ್ನೆಗಳಿಗಾಗಿ ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ."
+    },
+    "umbrella": {
+      "eyebrow": "ಒಂದೇ ಛತ್ರಿಯಡಿ · ಎರಡು ಟ್ರಸ್ಟ್‌ಗಳು",
+      "tagline": "ಎರಡು ದಾನಿ ಟ್ರಸ್ಟ್‌ಗಳು, ಧರ್ಮ, ಸೇವೆ ಮತ್ತು ಸಮುದಾಯ ಕಲ್ಯಾಣದ ಬದ್ಧತೆಗೆ ಒಂದು ಹಂಚಿಕೆಯ ಬದ್ಧತೆ."
+    },
+    "trustA": {
+      "name": "Sri Sai Dharma Samrakshana Prema Kuteeram",
+      "tagline": "ಸ್ವಾರ್ಥರಹಿತ ಸೇವೆ, ಸಾರ್ವತ್ರಿಕ ಪ್ರೀತಿ ಮತ್ತು ಸಮುದಾಯ ನಿರ್ಮಾಣಕ್ಕೆ ಅರ್ಪಿತವಾದ ನೋಂದಾಯಿತ ದಾನಿ ಟ್ರಸ್ಟ್.",
+      "regLabel": "ನೋಂದಣಿ ಸಂಖ್ಯೆ",
+      "regValue": "PENDING — registration details to be provided",
+      "dateLabel": "ನೋಂದಣಿ ದಿನಾಂಕ",
+      "dateValue": "PENDING — registration details to be provided",
+      "trusteesLabel": "ಟ್ರಸ್ಟಿಗಳ ಮಂಡಳಿ",
+      "trusteesValue": "Shri S. Govindaraj, Sri Sai Prakash, Sri Sathyamoorthy, Dr. Sri Chandrasekaran, Sri Hariharan, Sri Prem Sai, Sri Amarnath, Mrs. Sridevi Sairam, Dr. Srividya Sairam, Sri Sathyanarayanan Sairam, Mrs. Nithya Hariharan, Sri Prasad Sairam, Sri Darshan Sairam",
+      "officeLabel": "ಕಚೇರಿ",
+      "officeValue": "ಸಮುದಾಯ ಕೇಂದ್ರಗಳು: Sri Sai Brindhavan ಮತ್ತು Sri Kanchi Prema Illam",
+      "contactLabel": "ಸಂಪರ್ಕ",
+      "contactValue": "info@sathyasaipremakuterram.org · +91-XXXXXXXXXX"
     }
   },
   "about": {
@@ -172,5 +197,25 @@
     "corpus": "Rs.1,000 only",
     "indemnity": "ಈ ಡೀಡ್‌ನಲ್ಲಿ ನಷ್ಟಪರಿಹಾರ ಷರತ್ತು ಇದೆ.",
     "dissolution": "ವಿಚ್ಛೇದನೆ: ಮೊದಲು ಬಾಧ್ಯತೆಗಳನ್ನು ತೀರಿಸಲಾಗುತ್ತದೆ, ನಂತರ ಉಳಿದ ಆಸ್ತಿಗಳು ಮುಂಚಿತ ಆಯುಕ್ತರ ಅನುಮತಿಯೊಂದಿಗೆ ಸಮಾನ ಟ್ರಸ್ಟ್‌ಗಳಿಗೆ ಹೋಗುತ್ತವೆ."
+  },
+  "bank": {
+    "accountHolder": "ಖಾತೆ ಹೊಂದಿದವರು",
+    "accountNumber": "ಖಾತೆ ಸಂಖ್ಯೆ",
+    "ifsc": "IFSC",
+    "bankBranch": "ಬ್ಯಾಂಕ್ ಮತ್ತು ಶಾಖೆ",
+    "giveOnline": "ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ನೀಡಿ",
+    "scanToPay": "ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಪಾವತಿಸಿ",
+    "trustA": {
+      "holder": "PENDING — account holder to be provided",
+      "number": "PENDING-ACCOUNT-NUMBER",
+      "ifsc": "PENDING-IFSC",
+      "bankBranch": "PENDING — bank & branch to be provided"
+    },
+    "trustB": {
+      "holder": "PENDING — account holder to be provided",
+      "number": "PENDING-ACCOUNT-NUMBER",
+      "ifsc": "PENDING-IFSC",
+      "bankBranch": "PENDING — bank & branch to be provided"
+    }
   }
 }

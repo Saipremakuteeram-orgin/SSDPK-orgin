@@ -35,7 +35,14 @@
       "objective2Text": "यज्ञ, हवन, पूजा, भजन, पारायण, सत्संग, अराधना महोत्सव और जयंती।",
       "objective3Text": "अन्नदान, प्रसाद, नारायण भोजन, सेवा और बुजुर्गों तथा जरूरतमंदों के लिए सहायता।",
       "objective4Text": "गोशालाएँ, पशुपालन, देशी नस्लें और पर्यावरण-अनुकूल गौ-उत्पाद।",
-      "objective5Text": "धर्म, संस्कृति और विरासत की रक्षा; आध्यात्मिक सामग्री बनाना और साझा करना।"
+      "objective5Text": "धर्म, संस्कृति और विरासत की रक्षा; आध्यात्मिक सामग्री बनाना और साझा करना।",
+      "regLabel": "पंजीकरण संख्या",
+      "dateLabel": "पंजीकरण दिनांक",
+      "settlorLabel": "संस्थापक",
+      "trusteesLabel": "ट्रस्टी बोर्ड",
+      "objectivesLabel": "उद्देश्य",
+      "officeLabel": "कार्यालय",
+      "contactLabel": "संपर्क"
     },
     "shared": {
       "aboutTitle": "हमारे बारे में",
@@ -52,6 +59,24 @@
       "sevaText": "हमारी सेवा पहल को टिकाए रखने वाली एकमुश्त और मासिक योगदान।",
       "contactTitle": "संपर्क",
       "contactText": "सहायता, स्वयंसेवा या प्रश्नों के लिए हमसे संपर्क करें।"
+    },
+    "umbrella": {
+      "eyebrow": "एक छत के नीचे · दो ट्रस्ट",
+      "tagline": "दो परोपकारी ट्रस्ट, धर्म, सेवा और सामुदायिक कल्याण के प्रति एक साझी प्रतिबद्धता।"
+    },
+    "trustA": {
+      "name": "Sri Sai Dharma Samrakshana Prema Kuteeram",
+      "tagline": "निस्वार्थ सेवा, विश्वव्यापी प्रेम और सामुदायिक निर्माण को समर्पित एक पंजीकृत परोपकारी ट्रस्ट।",
+      "regLabel": "पंजीकरण संख्या",
+      "regValue": "PENDING — registration details to be provided",
+      "dateLabel": "पंजीकरण दिनांक",
+      "dateValue": "PENDING — registration details to be provided",
+      "trusteesLabel": "ट्रस्टी बोर्ड",
+      "trusteesValue": "Shri S. Govindaraj, Sri Sai Prakash, Sri Sathyamoorthy, Dr. Sri Chandrasekaran, Sri Hariharan, Sri Prem Sai, Sri Amarnath, Mrs. Sridevi Sairam, Dr. Srividya Sairam, Sri Sathyanarayanan Sairam, Mrs. Nithya Hariharan, Sri Prasad Sairam, Sri Darshan Sairam",
+      "officeLabel": "कार्यालय",
+      "officeValue": "सामुदायिक केंद्र: Sri Sai Brindhavan और Sri Kanchi Prema Illam",
+      "contactLabel": "संपर्क",
+      "contactValue": "info@sathyasaipremakuterram.org · +91-XXXXXXXXXX"
     }
   },
   "about": {
@@ -172,5 +197,25 @@
     "corpus": "Rs.1,000 only",
     "indemnity": "इस डीड में क्षतिपूर्ति खंड है।",
     "dissolution": "विघटन: पहले दायित्वों का निपटान होगा, फिर शेष संपत्ति पूर्व आयुक्त की अनुमति से समान ट्रस्टों को जाएगी।"
+  },
+  "bank": {
+    "accountHolder": "खाताधारक",
+    "accountNumber": "खाता संख्या",
+    "ifsc": "IFSC",
+    "bankBranch": "बैंक और शाखा",
+    "giveOnline": "ऑनलाइन दान करें",
+    "scanToPay": "स्कैन करके भुगतान करें",
+    "trustA": {
+      "holder": "PENDING — account holder to be provided",
+      "number": "PENDING-ACCOUNT-NUMBER",
+      "ifsc": "PENDING-IFSC",
+      "bankBranch": "PENDING — bank & branch to be provided"
+    },
+    "trustB": {
+      "holder": "PENDING — account holder to be provided",
+      "number": "PENDING-ACCOUNT-NUMBER",
+      "ifsc": "PENDING-IFSC",
+      "bankBranch": "PENDING — bank & branch to be provided"
+    }
   }
 }

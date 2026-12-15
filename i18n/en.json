@@ -35,7 +35,14 @@
       "objective2Text": "Yagnas, homams, poojas, bhajans, parayanams, satsangs, aradhana mahotsavams, and jayanti.",
       "objective3Text": "Annadanam, prasadam, Narayana food, seva, and support for the elderly and needy.",
       "objective4Text": "Goshalas, cattle care, indigenous breeds, and eco-friendly cow products.",
-      "objective5Text": "Preserve Dharma, culture, and heritage; create and share spiritual content."
+      "objective5Text": "Preserve Dharma, culture, and heritage; create and share spiritual content.",
+      "regLabel": "Registration No.",
+      "dateLabel": "Registered on",
+      "settlorLabel": "Settlor",
+      "trusteesLabel": "Board of Trustees",
+      "objectivesLabel": "Objectives",
+      "officeLabel": "Office",
+      "contactLabel": "Contact"
     },
     "shared": {
       "aboutTitle": "About",
@@ -52,6 +59,24 @@
       "sevaText": "One-time and monthly contributions that sustain our seva initiatives.",
       "contactTitle": "Contact",
       "contactText": "Reach out for support, volunteering, or questions."
+    },
+    "umbrella": {
+      "eyebrow": "One Umbrella · Two Trusts",
+      "tagline": "Two charitable trusts, one shared commitment to Dharma, seva, and community welfare."
+    },
+    "trustA": {
+      "name": "Sri Sai Dharma Samrakshana Prema Kuteeram",
+      "tagline": "A registered charitable trust dedicated to selfless service, universal love, and community building.",
+      "regLabel": "Registration No.",
+      "regValue": "PENDING — registration details to be provided",
+      "dateLabel": "Registered on",
+      "dateValue": "PENDING — registration details to be provided",
+      "trusteesLabel": "Board of Trustees",
+      "trusteesValue": "Shri S. Govindaraj, Sri Sai Prakash, Sri Sathyamoorthy, Dr. Sri Chandrasekaran, Sri Hariharan, Sri Prem Sai, Sri Amarnath, Mrs. Sridevi Sairam, Dr. Srividya Sairam, Sri Sathyanarayanan Sairam, Mrs. Nithya Hariharan, Sri Prasad Sairam, Sri Darshan Sairam",
+      "officeLabel": "Office",
+      "officeValue": "Community centres: Sri Sai Brindhavan and Sri Kanchi Prema Illam",
+      "contactLabel": "Contact",
+      "contactValue": "info@sathyasaipremakuterram.org · +91-XXXXXXXXXX"
     }
   },
   "about": {
@@ -172,5 +197,25 @@
     "corpus": "Rs.1,000 only",
     "indemnity": "The deed contains an indemnity clause.",
     "dissolution": "Dissolution: liabilities are discharged first, then remaining assets go to similar trusts with prior Commissioner approval."
+  },
+  "bank": {
+    "accountHolder": "Account Holder",
+    "accountNumber": "Account Number",
+    "ifsc": "IFSC",
+    "bankBranch": "Bank & Branch",
+    "giveOnline": "Give Online",
+    "scanToPay": "Scan to Pay",
+    "trustA": {
+      "holder": "PENDING — account holder to be provided",
+      "number": "PENDING-ACCOUNT-NUMBER",
+      "ifsc": "PENDING-IFSC",
+      "bankBranch": "PENDING — bank & branch to be provided"
+    },
+    "trustB": {
+      "holder": "PENDING — account holder to be provided",
+      "number": "PENDING-ACCOUNT-NUMBER",
+      "ifsc": "PENDING-IFSC",
+      "bankBranch": "PENDING — bank & branch to be provided"
+    }
   }
 }

@@ -35,7 +35,14 @@
       "objective2Text": "యాగాలు, హోమాలు, పూజలు, భజనలు, పారాయణాలు, సత్సంగాలు, అరాధన మహోత్సవాలు మరియు జయంతి.",
       "objective3Text": "అన్నదానం, ప్రసాదం, నారాయణ ఆహారం, సేవ మరియు వృద్ధులు, అవసరమైనవారికి సహాయం.",
       "objective4Text": "గోశాలలు, పశు సంరక్షణ, స్వదేశీ జాతులు మరియు పర్యావరణ అనుకూల ఆవు ఉత్పత్తులు.",
-      "objective5Text": "ధర్మం, సంస్కృతి మరియు వారసత్వాన్ని పరిరక్షించడం; ఆధ్యాత్మిక కంటెంట్‌ను సృష్టించి పంచుకోవడం."
+      "objective5Text": "ధర్మం, సంస్కృతి మరియు వారసత్వాన్ని పరిరక్షించడం; ఆధ్యాత్మిక కంటెంట్‌ను సృష్టించి పంచుకోవడం.",
+      "regLabel": "నమోదు సంఖ్య",
+      "dateLabel": "నమోదు తేదీ",
+      "settlorLabel": "వ్యవస్థాపకుడు",
+      "trusteesLabel": "ట్రస్టీల బోర్డు",
+      "objectivesLabel": "లక్ష్యాలు",
+      "officeLabel": "కార్యాలయం",
+      "contactLabel": "సంప్రదించండి"
     },
     "shared": {
       "aboutTitle": "మా గురించి",
@@ -52,6 +59,24 @@
       "sevaText": "మా సేవ కార్యక్రమాలను నిలబెట్టే ఒకసారి మరియు నెలవారీ విరాళాలు.",
       "contactTitle": "సంప్రదింపు",
       "contactText": "సహాయం, స్వచ్ఛంద సేవ లేదా ప్రశ్నల కోసం మమ్మల్ని సంప్రదించండి."
+    },
+    "umbrella": {
+      "eyebrow": "ఒకే ఆశ్రయం కింద · రెండు ట్రస్టులు",
+      "tagline": "రెండు దాతృత్వ ట్రస్టులు, ధర్మం, సేవ మరియు సంఘ సంక్షేమం పట్ల పంచుకున్న నిబద్ధత."
+    },
+    "trustA": {
+      "name": "Sri Sai Dharma Samrakshana Prema Kuteeram",
+      "tagline": "స్వార్థరహిత సేవ, సార్వత్రిక ప్రేమ మరియు సంఘ నిర్మాణానికి అంకితమైన నమోదిత దాతృత్వ ట్రస్ట్.",
+      "regLabel": "నమోదు సంఖ్య",
+      "regValue": "PENDING — registration details to be provided",
+      "dateLabel": "నమోదు తేదీ",
+      "dateValue": "PENDING — registration details to be provided",
+      "trusteesLabel": "ట్రస్టీల బోర్డు",
+      "trusteesValue": "Shri S. Govindaraj, Sri Sai Prakash, Sri Sathyamoorthy, Dr. Sri Chandrasekaran, Sri Hariharan, Sri Prem Sai, Sri Amarnath, Mrs. Sridevi Sairam, Dr. Srividya Sairam, Sri Sathyanarayanan Sairam, Mrs. Nithya Hariharan, Sri Prasad Sairam, Sri Darshan Sairam",
+      "officeLabel": "కార్యాలయం",
+      "officeValue": "సమాజ కేంద్రాలు: Sri Sai Brindhavan మరియు Sri Kanchi Prema Illam",
+      "contactLabel": "సంప్రదించండి",
+      "contactValue": "info@sathyasaipremakuterram.org · +91-XXXXXXXXXX"
     }
   },
   "about": {
@@ -172,5 +197,25 @@
     "corpus": "Rs.1,000 only",
     "indemnity": "ఈ డీడ్‌లో నష్టపరిహార నిబంధన ఉంది.",
     "dissolution": "విచ్ఛేదనం: ముందుగా బాధ్యతలు తీర్చబడతాయి, తర్వాత మిగిలిన ఆస్తులు ముందస్తు కమిషనర్ అనుమతితో సమాన ట్రస్టులకు వెళ్తాయి."
+  },
+  "bank": {
+    "accountHolder": "ఖాతాదారు",
+    "accountNumber": "ఖాతా నంబర్",
+    "ifsc": "IFSC",
+    "bankBranch": "బ్యాంక్ & శాఖ",
+    "giveOnline": "ఆన్‌లైన్‌లో ఇవ్వండి",
+    "scanToPay": "స్కాన్ చేసి చెల్లించండి",
+    "trustA": {
+      "holder": "PENDING — account holder to be provided",
+      "number": "PENDING-ACCOUNT-NUMBER",
+      "ifsc": "PENDING-IFSC",
+      "bankBranch": "PENDING — bank & branch to be provided"
+    },
+    "trustB": {
+      "holder": "PENDING — account holder to be provided",
+      "number": "PENDING-ACCOUNT-NUMBER",
+      "ifsc": "PENDING-IFSC",
+      "bankBranch": "PENDING — bank & branch to be provided"
+    }
   }
 }
