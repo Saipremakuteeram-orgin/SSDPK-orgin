@@ -173,3 +173,11 @@ pm audit fix --force without approval.
 - Loader: trustees page now links `/css/critical.css` and dismisses `#loader` (it previously did neither). Ten other pages still reference `#loader` without dismissing it: about, dashboard, discourse, events, gallery, login, reset-password, seva, signup, trustees(fixed).
 - Tests: 34 files / 400 tests pass (donors-api first run timed out under load, passes on retry).
 - Local preview servers used for verification: ports 8099/8101. agent-browser cached en.json on 8099; use a fresh port or cache-busted URL.
+
+## Push + preview deploy (2026-12-20)
+
+- Branch `redesign/website-2026-12-14` pushed to origin: `7656e7f` -> `dbfcecc` (two commits: `a52dea3` trustees directory + donor-register work, `dbfcecc` memory/docs). Remote SHA confirmed equal to local.
+- `.ai/` and `AGENTS.md` are now tracked (per user instruction) in `dbfcecc`.
+- Vercel preview deployment `dpl_JCiLkhvmR78GhTGiGpuYogWLjAHk`, target `preview`, status Ready, 14s build, at `https://ssdpk-orgin-p6zl67spg-sk143sathyabusiness-projects.vercel.app`. Functions built: api/chat, api/config, api/donors, api/donors/export, api/notify-event.
+- Deployment Protection: previews redirect (302) to `vercel.com/sso-api`, so anonymous curl/agent-browser cannot read the page. The older preview `ssdpk-orgin-fuybs92ph-...` behaves the same, so this is project-wide, not new. Verifying the protected page requires either the owner's browser session or a `vercel project token` OIDC header (`x-vercel-trusted-oidc-idp-token`); token minting was blocked by the auto-mode classifier and not retried.
+- No production deploy was made. `vercel deploy --prod` remains available but unapproved.
