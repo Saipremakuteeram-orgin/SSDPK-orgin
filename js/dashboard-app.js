@@ -616,11 +616,240 @@ function initDashboard() {
       renderAdminUsers(),
       renderAdminEvents(),
       renderAdminGallery(),
-      populateGalleryEventDropdown()
+      populateGalleryEventDropdown(),
+      renderAdminDonors()
     ]);
     // Categories must be loaded for the category list UI — render after
     renderAdminCategories();
     initAdminTabs('overview');
+  }
+
+  async function renderAdminDonors() {
+    // auth: 'Authorization' + 'Bearer ' + token
+    const listEl = document.getElementById('adminDonorList');
+    const trustEl = document.getElementById('donorAdminTrustFilter');
+    const exportBtn = document.getElementById('donorExportBtn');
+    const form = document.getElementById('donorAdminForm');
+    const statusEl = document.getElementById('donorAdminStatus');
+    const cancelBtn = document.getElementById('donorFormCancel');
+    if (!listEl) return;
+
+    const getTrust = () => (trustEl && trustEl.value) || 'A';
+
+    const setStatus = (msg, isError) => {
+      if (!statusEl) return;
+      statusEl.textContent = msg || '';
+      statusEl.style.color = isError ? '#c0392b' : 'var(--muted)';
+    };
+
+    const loadDonors = async () => {
+      listEl.innerHTML = '<p style="color:var(--muted); font-size:13px;">Loading donors...</p>';
+      try {
+        const token = await getToken();
+        if (!token) throw new Error('Not signed in. Please sign in again.');
+        const res = await fetch('/api/donors?trust=' + encodeURIComponent(getTrust()), {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || ('Failed to load donors (' + res.status + ')'));
+        const rows = Array.isArray(data.rows) ? data.rows : [];
+        if (rows.length === 0) {
+          listEl.innerHTML = '<p class="text-muted">No donor entries yet.</p>';
+          return;
+        }
+        listEl.innerHTML = '';
+        rows.forEach((row) => {
+          const div = document.createElement('div');
+          div.style = 'padding:12px; border:1px solid var(--border); border-radius:6px; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; background:var(--surface);';
+          const name = escapeHtml(row.donor_name || '');
+          const amount = escapeHtml(String(row.amount ?? ''));
+          const date = escapeHtml(row.donation_date || '');
+          const trust = escapeHtml(row.trust || '');
+          const phone = escapeHtml(row.phone || '');
+          const email = escapeHtml(row.email || '');
+          const receipt = row.receipt_80g === true ? 'Yes' : row.receipt_80g === false ? 'No' : '';
+          div.innerHTML = `
+            <div style="font-size:14px; color:var(--fg);">
+              <strong>${name}</strong> <span style="color:var(--muted);">(Trust ${trust})</span><br>
+              <small style="color:var(--muted);">Rs ${amount} &middot; ${date}${phone ? ' &middot; ' + phone : ''}${email ? ' &middot; ' + email : ''}${receipt ? ' &middot; 80G: ' + escapeHtml(receipt) : ''}</small>
+            </div>
+            <div style="display:flex; gap:8px; flex-shrink:0;">
+              <button type="button" class="btn btn-outline donor-receipt-btn" data-id="${escapeHtml(String(row.id || ''))}" style="padding:4px 8px; font-size:12px;">Receipt</button>
+              <button type="button" class="btn btn-outline donor-edit-btn" data-id="${escapeHtml(String(row.id || ''))}" style="padding:4px 8px; font-size:12px;">Edit</button>
+              <button type="button" class="btn btn-primary donor-del-btn" data-id="${escapeHtml(String(row.id || ''))}" style="padding:4px 8px; font-size:12px; background:#d9534f; border-color:#d9534f;">Del</button>
+            </div>
+          `;
+          listEl.appendChild(div);
+        });
+
+        listEl.querySelectorAll('.donor-edit-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            const row = rows.find((r) => String(r.id) === String(id));
+            if (!row) return;
+            const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v == null ? '' : String(v); };
+            setVal('donorAdminId', row.id);
+            setVal('donorAdminName', row.donor_name);
+            setVal('donorAdminAmount', row.amount);
+            setVal('donorAdminDate', row.donation_date);
+            setVal('donorAdminTrust', row.trust || 'A');
+            setVal('donorAdminConcern', row.concern_mode || '');
+            setVal('donorAdminPhone', row.phone);
+            setVal('donorAdminEmail', row.email);
+            setVal('donorAdminPan', row.pan);
+            setVal('donorAdmin80g', row.receipt_80g === true ? 'true' : row.receipt_80g === false ? 'false' : '');
+            setVal('donorAdminStreet', row.address_street);
+            setVal('donorAdminCity', row.address_city);
+            setVal('donorAdminState', row.address_state);
+            setVal('donorAdminPincode', row.address_pincode);
+            setVal('donorAdminRemarks', row.remarks);
+            setStatus('Editing entry ' + String(row.id).slice(0, 8) + '…');
+          });
+        });
+
+        listEl.querySelectorAll('.donor-receipt-btn').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = btn.getAttribute('data-id');
+            if (!id) return;
+            try {
+              const token = await getToken();
+              if (!token) throw new Error('Not signed in. Please sign in again.');
+              setStatus('Sending receipt...');
+              const res = await fetch('/api/donors?action=receipt', {
+                method: 'POST',
+                headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id })
+              });
+              const data = await res.json().catch(() => ({}));
+              if (!res.ok) throw new Error(data.error || ('Receipt send failed (' + res.status + ')'));
+              setStatus('Receipt sent.');
+              await loadDonors();
+            } catch (err) {
+              setStatus(err.message || 'Receipt send failed.', true);
+            }
+          });
+        });
+
+        listEl.querySelectorAll('.donor-del-btn').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = btn.getAttribute('data-id');
+            if (!id) return;
+            if (!confirm('Delete this donor entry?')) return;
+            try {
+              const token = await getToken();
+              if (!token) throw new Error('Not signed in. Please sign in again.');
+              const res = await fetch('/api/donors', {
+                method: 'DELETE',
+                headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id })
+              });
+              const data = await res.json().catch(() => ({}));
+              if (!res.ok) throw new Error(data.error || ('Delete failed (' + res.status + ')'));
+              setStatus('Entry deleted.');
+              await loadDonors();
+            } catch (err) {
+              setStatus(err.message || 'Delete failed.', true);
+            }
+          });
+        });
+      } catch (err) {
+        listEl.innerHTML = '<p style="color:red;">Error loading donors.</p>';
+        setStatus(err.message || 'Error loading donors.', true);
+      }
+    };
+
+    if (trustEl) {
+      trustEl.addEventListener('change', () => { loadDonors(); });
+    }
+
+    if (exportBtn) {
+      exportBtn.addEventListener('click', async () => {
+        try {
+          setStatus('Exporting…');
+          const token = await getToken();
+          if (!token) throw new Error('Not signed in. Please sign in again.');
+          const res = await fetch('/api/donors/export?trust=' + encodeURIComponent(getTrust()), {
+            headers: { 'Authorization': 'Bearer ' + token }
+          });
+          if (!res.ok) {
+            const data = await res.json().catch(() => ({}));
+            throw new Error(data.error || ('Export failed (' + res.status + ')'));
+          }
+          const blob = await res.blob();
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'Trust' + getTrust() + '.xlsx';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          window.URL.revokeObjectURL(url);
+          setStatus('Export downloaded.');
+        } catch (err) {
+          setStatus(err.message || 'Export failed.', true);
+        }
+      });
+    }
+
+    const clearForm = () => {
+      if (!form) return;
+      form.reset();
+      const idEl = document.getElementById('donorAdminId');
+      if (idEl) idEl.value = '';
+      setStatus('');
+    };
+
+    if (cancelBtn) {
+      cancelBtn.addEventListener('click', () => { clearForm(); });
+    }
+
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          const token = await getToken();
+          if (!token) throw new Error('Not signed in. Please sign in again.');
+          const id = (document.getElementById('donorAdminId') || {}).value || '';
+          const val = (fid) => { const el = document.getElementById(fid); return el ? el.value : ''; };
+          const body = {
+            trust: val('donorAdminTrust') || getTrust(),
+            donor_name: val('donorAdminName').trim(),
+            amount: val('donorAdminAmount'),
+            donation_date: val('donorAdminDate'),
+            concern_mode: val('donorAdminConcern'),
+            phone: val('donorAdminPhone').trim(),
+            email: val('donorAdminEmail').trim(),
+            pan: val('donorAdminPan').trim().toUpperCase(),
+            receipt_80g: val('donorAdmin80g') === '' ? null : val('donorAdmin80g') === 'true',
+            address_street: val('donorAdminStreet').trim(),
+            address_city: val('donorAdminCity').trim(),
+            address_state: val('donorAdminState').trim(),
+            address_pincode: val('donorAdminPincode').trim(),
+            remarks: val('donorAdminRemarks').trim()
+          };
+          const isEdit = Boolean(id);
+          if (isEdit) body.id = id;
+          setStatus(isEdit ? 'Updating…' : 'Saving…');
+          const res = await fetch('/api/donors', {
+            method: isEdit ? 'PATCH' : 'POST',
+            headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            const msg = data.error || (data.errors && data.errors.join(', ')) || ('Save failed (' + res.status + ')');
+            throw new Error(msg);
+          }
+          setStatus(isEdit ? 'Entry updated.' : 'Entry saved.');
+          clearForm();
+          await loadDonors();
+        } catch (err) {
+          setStatus(err.message || 'Save failed.', true);
+        }
+      });
+    }
+
+    await loadDonors();
   }
 
   async function renderAdminUsers() {

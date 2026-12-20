@@ -17,7 +17,7 @@ describe('dashboard encoding', () => {
   });
 
   it('contains correct em dash — at title and Seva lines', () => {
-    expect(html).toContain('Sathya Sai Trust — Dashboard');
+    expect(html).toContain('Dashboard — Sri Sai Dharma & Sri Maha Periyava Trusts');
     // Seva placeholder dash (sevaPayCount)
     expect(html).toContain('<div id="sevaPayCount"');
     expect(html).toContain('—'); // em dash should be present

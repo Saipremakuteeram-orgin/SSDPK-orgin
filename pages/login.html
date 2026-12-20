@@ -6,8 +6,10 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sathya Sai Trust â€” Sign In</title>
+<title>Sign In — Sri Sai Dharma & Sri Maha Periyava Trusts</title>
 <meta name="description" content="Sign in to your Sathya Sai Prema Kuterram member dashboard.">
+<meta property="og:title" content="Sign In — Sri Sai Dharma &amp; Sri Maha Periyava Trusts">
+<meta name="twitter:title" content="Sign In — Sri Sai Dharma &amp; Sri Maha Periyava Trusts">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://saidharmasamrakshanapremakuteeram.qzz.io/login">
 <link rel="alternate" type="application/rss+xml" title="Sathya Sai Prema Kuterram Feed" href="/feed.xml">
@@ -132,8 +134,8 @@
   <div class="container">
     <a href="index.html" class="nav-brand">
       <img src="/assets/brand/logo.webp" alt="Sathya Sai Prema Kuterram trust logo" class="nav-logo-img" width="40" height="40" loading="eager">
-      SSPK
-    </a>
+      <img class="nav-logo-img" src="/assets/2nd-trust/mahaperiyava logo.jpeg" alt="Sri Maha Periyava Dharma Samrakshana Prema Kuteeram Trust logo" width="40" height="40">
+      </a>
     <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">&#9776;</button>
     <div class="nav-links" id="navLinks">
       <a href="index.html" data-i18n="nav.home">Home</a>
@@ -168,7 +170,7 @@
             <input type="text" id="loginIdentifier" placeholder="Enter phone or email address" required autocomplete="username">
             <p class="field-error" id="identifierError"></p>
           </div>
-          <!-- Password field â€” shown only for email logins -->
+          <!-- Password field — shown only for email logins -->
           <div class="input-group hidden" id="passwordGroup">
             <label for="loginPassword" data-i18n="login.password">Password <span class="required-asterisk">*</span></label>
             <div class="pwd-wrap">
@@ -207,15 +209,8 @@
       <p class="footer-brand" data-i18n="footer.trustNames">Sri Sai Dharma Samrakshana Prema Kuteeram<br>Sri Maha Periyava Dharma Samrakshana Prema Kuteeram Trust</p>
       <p><a href="/trust-deed" data-i18n="footer.trustDeedLink">Trust Deed</a></p>
       <p>A registered charitable trust serving with love through seva, devotion, and community.</p>
-    </div>
-    <div>
-      <h4>Pages</h4>
-      <a href="index.html">Home</a><br>
-      <a href="about.html">Activities</a><br>
-      <a href="trustees.html">Trustees</a><br>
-      <a href="gallery.html">Gallery</a><br>
-      <a href="events.html">Events</a><br>
-      <a href="dashboard.html">Dashboard</a>
+    
+      <p class="footer-pages-row"><a href="index.html">Home</a> · <a href="about.html">Activities</a> · <a href="trustees.html">Trustees</a> · <a href="gallery.html">Gallery</a> · <a href="events.html">Events</a> · <a href="dashboard.html">Dashboard</a> · <a href="/donors">Donors</a></p>
     </div>
     <div>
       <h4>Activities</h4>
@@ -321,7 +316,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // â”€â”€ Forgot Password â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Forgot Password ───────────────────────────────────────────────────────
   forgotPasswordLink?.addEventListener('click', async (e) => {
     e.preventDefault();
     const email = document.getElementById('loginIdentifier').value.trim();
@@ -335,7 +330,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (error) {
       alert('Could not send reset email: ' + error.message);
     } else {
-      alert('âœ… Password reset link sent to ' + email + '\nCheck your inbox and follow the link to set a new password.');
+      alert('✅ Password reset link sent to ' + email + '\nCheck your inbox and follow the link to set a new password.');
     }
   });
 
@@ -446,7 +441,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const isEmail = identifier.includes('@');
 
       if (isEmail) {
-        // â”€â”€ Email path: use inline password field â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ── Email path: use inline password field ─────────────────────────────
         const pwd = document.getElementById('loginPassword').value;
         if (!pwd) {
           setError(passwordGroup, passwordError, 'Please enter your password.');
@@ -481,10 +476,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (isAdmin) {
-          // âœ… Admin verified via Supabase Auth + site_admins table/fallback
+          // ✅ Admin verified via Supabase Auth + site_admins table/fallback
           localStorage.setItem('sspk_session', JSON.stringify({ role: 'admin', identifier }));
         } else {
-          // âœ… Regular member via Supabase Auth
+          // ✅ Regular member via Supabase Auth
           localStorage.setItem('sspk_session', JSON.stringify({ role: 'user', identifier }));
         }
 
@@ -492,7 +487,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // â”€â”€ Phone path: look up member by phone â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+      // ── Phone path: look up member by phone ──────────────────────────────
       const { data, error } = await supabase
         .from('members')
         .select('id, fname, lname, member_id, phone, email')

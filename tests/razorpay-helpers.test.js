@@ -39,6 +39,11 @@ describe('razorpay helpers', () => {
     expect(p.plan.interval).toBe(1);
     expect(p.plan.item.amount).toBe(10100);
   });
+  it('buildOrderPayload prefixes purpose with the trust when given', () => {
+    expect(buildOrderPayload(500, 'Anna Danam', {}, 'A').notes.purpose).toBe('Trust A \u00b7 Anna Danam');
+    expect(buildOrderPayload(500, 'Anna Danam', {}, 'B').notes.purpose).toBe('Trust B \u00b7 Anna Danam');
+    expect(buildOrderPayload(500, 'Anna Danam', {}).notes.purpose).toBe('Anna Danam');
+  });
   it('verifySignature returns true for matching HMAC', () => {
     const body = '{"hello":"world"}';
     const secret = 'sk_test_abc';

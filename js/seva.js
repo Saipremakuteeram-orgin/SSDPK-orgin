@@ -1,6 +1,36 @@
 // js/seva.js — Seva (contribution) module
 import { validateAmount } from './razorpay-helpers.js';
 
+let selectedTrust = 'A';
+
+export function getSelectedTrust() {
+  return selectedTrust;
+}
+
+export function applyTrustSelection(doc, trust) {
+  if (trust !== 'A' && trust !== 'B') trust = 'A';
+  selectedTrust = trust;
+  doc.querySelectorAll('.trust-switch-btn').forEach(function(btn) {
+    const on = btn.getAttribute('data-trust') === trust;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  const qr = doc.getElementById('sevaTrustQr');
+  if (qr) {
+    const src = qr.getAttribute(trust === 'B' ? 'data-src-b' : 'data-src-a');
+    if (src) qr.setAttribute('src', src);
+  }
+  doc.querySelectorAll('[data-i18n-a]').forEach(function(el) {
+    const key = el.getAttribute(trust === 'B' ? 'data-i18n-b' : 'data-i18n-a');
+    if (!key) return;
+    el.setAttribute('data-i18n', key);
+    if (typeof window !== 'undefined' && window.i18n && typeof window.i18n.t === 'function') {
+      const text = window.i18n.t(key);
+      if (text && text !== key) el.textContent = text;
+    }
+  });
+}
+
 export function createDonorFromForm(doc) {
   const name = doc.getElementById('sevaName');
   const email = doc.getElementById('sevaEmail');
@@ -130,7 +160,7 @@ async function handleOnce(doc, btn) {
   const donor = createDonorFromForm(doc);
   btn.disabled = true;
   try {
-    const data = await fetchJson('/api/razorpay/order', { amount, purpose: 'One-time Seva', donor });
+    const data = await fetchJson('/api/razorpay/order', { amount, purpose: 'One-time Seva', donor, trust: selectedTrust });
     await openCheckout({
       key: data.key_id,
       amount: data.amount * 100,
@@ -166,7 +196,7 @@ async function handleQR(doc, btn) {
       const email = getSessionEmail();
       if (email) shortUrl += (shortUrl.includes('?') ? '&' : '?') + 'email=' + encodeURIComponent(email);
     } else {
-      const data = await fetchJson('/api/razorpay/payment-link', { amount, purpose: label || 'Seva', donor });
+      const data = await fetchJson('/api/razorpay/payment-link', { amount, purpose: label || 'Seva', donor, trust: selectedTrust });
       shortUrl = data.short_url;
     }
     renderQR(shortUrl, 'sevaQR');
@@ -197,7 +227,7 @@ async function handleAuto(doc, btn) {
       keyId = src.key_id;
       subscriptionId = src.subscription_id;
     } else {
-      const data = await fetchJson('/api/razorpay/subscription', { amount, interval: 'monthly', donor });
+      const data = await fetchJson('/api/razorpay/subscription', { amount, interval: 'monthly', donor, trust: selectedTrust });
       keyId = data.key_id;
       subscriptionId = data.subscription_id;
     }
@@ -251,6 +281,12 @@ export function initSeva() {
   document.querySelectorAll('.seva-tab').forEach(function(tab) {
     tab.addEventListener('click', function() {
       switchTab(document, tab.getAttribute('data-tab'));
+    });
+  });
+
+  document.querySelectorAll('.trust-switch-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      applyTrustSelection(document, btn.getAttribute('data-trust'));
     });
   });
 

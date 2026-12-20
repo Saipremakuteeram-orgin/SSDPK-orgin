@@ -12,7 +12,9 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.112.0",
     "@vercel/analytics": "^2.0.1",
-    "busboy": "^1.6.0"
+    "busboy": "^1.6.0",
+    "exceljs": "^4.4.0",
+    "pdfkit": "^0.21.0"
   },
   "devDependencies": {
     "jsdom": "^26.1.0",

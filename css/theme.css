@@ -384,6 +384,15 @@ nav .container {
   color: var(--accent-dark);
 }
 
+/* ---- Nav brand logos (both trusts, matched rounded squares) ---- */
+.nav-brand .nav-logo-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+
 /* ---- Footer ---- */
 footer {
   background: var(--fg);
@@ -393,7 +402,7 @@ footer {
 }
 footer .container {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr;
   gap: 40px;
 }
 footer h4 {
@@ -409,6 +418,8 @@ footer p, footer a {
 }
 footer a:hover { color: white; text-decoration: none; }
 .footer-brand { font-family: var(--font-heading); font-size: 18px; color: white !important; margin-bottom: 8px; }
+.footer-pages-row { margin-top: 4px; }
+.footer-pages-row a { display: inline; }
 .footer-bottom {
   grid-column: 1 / -1;
   border-top: 1px solid oklch(35% 0.01 70);

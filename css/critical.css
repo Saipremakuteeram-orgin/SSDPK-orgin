@@ -27,7 +27,7 @@ nav .container{display:flex;align-items:center;width:100%}.nav-brand,.nav-toggle
 .nav-brand{display:flex;align-items:center;gap:12px;font-family:var(--font-sacred);font-size:16px;font-weight:700;color:var(--divine-maroon);letter-spacing:.03em;text-decoration:none;transition:transform .3s}
 .nav-brand:hover{animation:brandBounce .5s ease}
 @keyframes brandBounce{0%,100%{transform:translateY(0)}30%{transform:translateY(-4px)}60%{transform:translateY(-2px)}}
-.nav-logo-img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2.5px solid var(--divine-gold);box-shadow:0 0 12px oklch(72% 0.14 85 / 0.4);transition:transform .3s,box-shadow .3s}
+.nav-logo-img{width:40px;height:40px;border-radius:8px;object-fit:cover;border:2.5px solid var(--divine-gold);box-shadow:0 0 12px oklch(72% 0.14 85 / 0.4);transition:transform .3s,box-shadow .3s}
 .nav-brand:hover .nav-logo-img{transform:scale(1.08) rotate(3deg);box-shadow:0 0 20px oklch(72% 0.14 85 / 0.6)}
 .nav-toggle{display:none;background:none;border:none;font-size:22px;color:var(--fg);cursor:pointer;padding:4px}
 .nav-links{display:flex;align-items:center;gap:2px;flex-wrap:nowrap}
@@ -80,7 +80,7 @@ nav .container{display:flex;align-items:center;width:100%}.nav-brand,.nav-toggle
 /* Footer */
 footer{background:linear-gradient(180deg,oklch(18% 0.015 300),oklch(12% 0.01 300));color:var(--divine-ivory);padding:48px 0 32px;margin-top:80px;position:relative;overflow:hidden}
 footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--divine-gold),var(--divine-saffron),var(--divine-gold),transparent)}
-footer .container{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+footer .container{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
 footer h4{font-family:var(--font-sacred);color:#fff;margin-bottom:16px;font-size:13px;letter-spacing:.03em;text-transform:uppercase;font-weight:700}
 footer p,footer a{font-size:14px;color:oklch(70% 0.01 80);line-height:2}
 footer a:hover{color:#fff;text-decoration:none}

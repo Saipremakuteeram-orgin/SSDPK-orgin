@@ -2,8 +2,10 @@
 // The Vercel serverless functions run as CommonJS and must require() a
 // CommonJS helpers module (api/razorpay/_helpers.cjs). This guards the
 // Defect-A fix: previously they required() an ESM file, which crashes.
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { createHmac } from 'node:crypto';
+import { Readable } from 'node:stream';
+import handler from '../api/razorpay.js';
 import {
   validateAmount,
   buildOrderPayload,
@@ -68,5 +70,112 @@ describe('api/razorpay/_helpers.cjs (CommonJS, used by Vercel functions)', () =>
     expect(row.payment_id).toBe('pay_2');
     expect(row.amount).toBe(101);
     expect(row.method).toBe('auto');
+  });
+});
+
+describe('api/razorpay trust attribution (Task 8)', () => {
+  let fetchMock;
+  let ipCounter;
+
+  function makeReq(action, body) {
+    ipCounter += 1;
+    const req = Readable.from([Buffer.from(JSON.stringify(body || {}))]);
+    req.method = 'POST';
+    req.url = '/api/razorpay/' + action;
+    req.headers = {
+      'content-type': 'application/json',
+      'x-forwarded-for': '10.77.' + Math.floor(ipCounter / 250) + '.' + (ipCounter % 250 + 1)
+    };
+    req.socket = { remoteAddress: '127.0.0.1' };
+    return req;
+  }
+
+  function makeRes() {
+    return {
+      statusCode: 200,
+      body: null,
+      headers: {},
+      setHeader(k, v) { this.headers[k] = v; },
+      status(code) { this.statusCode = code; return this; },
+      json(obj) { this.body = obj; return this; },
+      end() { return this; }
+    };
+  }
+
+  async function post(action, body) {
+    const res = makeRes();
+    await handler(makeReq(action, body), res);
+    return res;
+  }
+
+  function sentPayload() {
+    return JSON.parse(fetchMock.mock.calls[0][1].body);
+  }
+
+  beforeEach(() => {
+    ipCounter = 0;
+    fetchMock = vi.fn(async () => ({
+      ok: true,
+      json: async () => ({ id: 'res_test', short_url: 'https://rzp.io/l/test' })
+    }));
+    vi.stubGlobal('fetch', fetchMock);
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("order with trust 'A' prefixes notes purpose with 'Trust A · '", async () => {
+    const res = await post('order', { amount: 500, purpose: 'Anna Danam', trust: 'A' });
+    expect(res.statusCode).toBe(200);
+    expect(sentPayload().notes.purpose).toBe('Trust A \u00b7 Anna Danam');
+  });
+
+  it("order with trust 'B' prefixes notes purpose with 'Trust B · '", async () => {
+    const res = await post('order', { amount: 500, purpose: 'Anna Danam', trust: 'B' });
+    expect(res.statusCode).toBe(200);
+    expect(sentPayload().notes.purpose).toBe('Trust B \u00b7 Anna Danam');
+  });
+
+  it("order with trust 'X' returns 400 Invalid trust", async () => {
+    const res = await post('order', { amount: 500, purpose: 'Anna Danam', trust: 'X' });
+    expect(res.statusCode).toBe(400);
+    expect(res.body).toEqual({ error: 'Invalid trust' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('order with missing trust returns 400 Invalid trust', async () => {
+    const res = await post('order', { amount: 500, purpose: 'Anna Danam' });
+    expect(res.statusCode).toBe(400);
+    expect(res.body).toEqual({ error: 'Invalid trust' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("payment-link with trust 'B' prefixes description and notes purpose", async () => {
+    const res = await post('payment-link', { amount: 1101, purpose: 'Sponsor a Homam', trust: 'B' });
+    expect(res.statusCode).toBe(200);
+    const payload = sentPayload();
+    expect(payload.description).toBe('Trust B \u00b7 Sponsor a Homam');
+    expect(payload.notes.purpose).toBe('Trust B \u00b7 Sponsor a Homam');
+  });
+
+  it('payment-link with missing trust returns 400 Invalid trust', async () => {
+    const res = await post('payment-link', { amount: 1101, purpose: 'Sponsor a Homam' });
+    expect(res.statusCode).toBe(400);
+    expect(res.body).toEqual({ error: 'Invalid trust' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("subscription with trust 'A' prefixes plan notes purpose", async () => {
+    const res = await post('subscription', { amount: 101, interval: 'monthly', trust: 'A' });
+    expect(res.statusCode).toBe(200);
+    expect(sentPayload().plan.notes.purpose).toBe('Trust A \u00b7 Monthly Seva');
+  });
+
+  it('subscription with missing trust returns 400 Invalid trust', async () => {
+    const res = await post('subscription', { amount: 101, interval: 'monthly' });
+    expect(res.statusCode).toBe(400);
+    expect(res.body).toEqual({ error: 'Invalid trust' });
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

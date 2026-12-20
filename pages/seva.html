@@ -6,22 +6,22 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sathya Sai Trust â€” Seva</title>
-<meta name="description" content="Support seva at Sri Sai Dharma Samrakshana Prema Kuteeram. Contribute through monthly subscriptions and one-time donations to sustain service initiatives.">
+<title>Seva — Sri Sai Dharma & Sri Maha Periyava Trusts</title>
+<meta name="description" content="Support seva at Sri Sai Dharma Samrakshana Prema Kuteeram and Sri Maha Periyava Dharma Samrakshana Prema Kuteeram Trust. Contribute through monthly subscriptions and one-time donations to sustain service initiatives.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://saidharmasamrakshanapremakuteeram.qzz.io/seva">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sathya Sai Prema Kuterram">
-<meta property="og:title" content="Sathya Sai Trust â€” Seva">
-<meta property="og:description" content="Support seva at Sri Sai Dharma Samrakshana Prema Kuteeram. Contribute through subscriptions and one-time donations.">
+<meta property="og:title" content="Seva — Sri Sai Dharma &amp; Sri Maha Periyava Trusts">
+<meta property="og:description" content="Support seva at Sri Sai Dharma Samrakshana Prema Kuteeram and Sri Maha Periyava Dharma Samrakshana Prema Kuteeram Trust. Contribute through monthly subscriptions and one-time donations to sustain service initiatives.">
 <meta property="og:url" content="https://saidharmasamrakshanapremakuteeram.qzz.io/seva">
 <meta property="og:image" content="https://saidharmasamrakshanapremakuteeram.qzz.io/assets/brand/share-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sathya Sai Trust â€” Seva">
-<meta name="twitter:description" content="Support seva at Sri Sai Dharma Samrakshana Prema Kuteeram. Contribute through subscriptions and one-time donations.">
+<meta name="twitter:title" content="Seva — Sri Sai Dharma &amp; Sri Maha Periyava Trusts">
+<meta name="twitter:description" content="Support seva at Sri Sai Dharma Samrakshana Prema Kuteeram and Sri Maha Periyava Dharma Samrakshana Prema Kuteeram Trust. Contribute through monthly subscriptions and one-time donations to sustain service initiatives.">
 <meta name="twitter:image" content="https://saidharmasamrakshanapremakuteeram.qzz.io/assets/brand/share-image.jpg">
 <link rel="alternate" hreflang="en" href="https://saidharmasamrakshanapremakuteeram.qzz.io/seva">
 <link rel="alternate" hreflang="ta" href="https://saidharmasamrakshanapremakuteeram.qzz.io/seva?lang=ta">
@@ -53,17 +53,17 @@
 }
 </script>
 
-<!-- DNS Preconnect â€” resolves domain before scripts request them -->
+<!-- DNS Preconnect — resolves domain before scripts request them -->
 <link rel="preconnect" href="https://zkzotagctwqthxypczej.supabase.co" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
 
-<!-- Tailwind config (inline only â€” runtime loaded async below) -->
+<!-- Tailwind config (inline only — runtime loaded async below) -->
 <script>
   tailwind = { config: { theme: { extend: { colors: { saffron: { light: '#fdf2e9', DEFAULT: '#e8954a', dark: '#c46a1a' } } } } } };
 </script>
 
-<!-- Login gate â€” this page is only accessible to signed-in members -->
+<!-- Login gate — this page is only accessible to signed-in members -->
 <script>
   (function() {
     var session = null;
@@ -93,6 +93,70 @@
     color: var(--muted);
     font-size: 14px;
   }
+  .seva-trust-switch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .seva-trust-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .seva-trust-options {
+    display: flex;
+    gap: 8px;
+  }
+  .trust-switch-btn {
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--fg);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .trust-switch-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent-dark);
+  }
+  .trust-switch-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .seva-bank-box {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 18px;
+    align-items: center;
+    margin: 8px 0 20px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  .seva-bank-box img {
+    display: block;
+    border-radius: 8px;
+  }
+  .seva-bank-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 8px 18px;
+  }
+  @media (max-width: 560px) {
+    .seva-bank-box {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      text-align: left;
+    }
+  }
 </style>
 </head>
 <body>
@@ -114,8 +178,8 @@
   <div class="container">
     <a href="index.html" class="nav-brand">
       <img src="/assets/brand/logo.webp" alt="Sathya Sai Prema Kuterram trust logo" class="nav-logo-img" width="40" height="40" loading="eager">
-      SSPK
-    </a>
+      <img class="nav-logo-img" src="/assets/2nd-trust/mahaperiyava logo.jpeg" alt="Sri Maha Periyava Dharma Samrakshana Prema Kuteeram Trust logo" width="40" height="40">
+      </a>
     <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">&#9776;</button>
     <div class="nav-links" id="navLinks">
       <a href="index.html" data-i18n="nav.home">Home</a>
@@ -143,6 +207,15 @@
 <section class="section seva-section" id="seva" data-animate="fade-up">
   <div class="container">
     <div class="donation-section">
+      <!-- Trust selector -->
+      <div class="seva-trust-switch" role="group" aria-label="Choose your seva trust">
+        <span class="seva-trust-label" data-i18n="seva.trustLabel">Choose your seva trust</span>
+        <div class="seva-trust-options">
+          <button type="button" class="trust-switch-btn active" data-trust="A" aria-pressed="true" data-i18n="seva.trustA">Sri Sai Dharma Trust</button>
+          <button type="button" class="trust-switch-btn" data-trust="B" aria-pressed="false" data-i18n="seva.trustB">Maha Periyava Trust</button>
+        </div>
+      </div>
+
       <!-- Tabs -->
       <div class="seva-tabs" role="tablist">
         <button type="button" class="seva-tab active" data-tab="once" role="tab" data-i18n="seva.tabOnce">One-time Seva</button>
@@ -179,6 +252,15 @@
 
       <!-- QR panel -->
       <div class="seva-panel" id="sevaPanelQr">
+        <div class="seva-bank-box">
+          <img id="sevaTrustQr" src="/assets/bank/trust-a-qr.png" data-src-a="/assets/bank/trust-a-qr.png" data-src-b="/assets/bank/trust-b-qr.png" alt="Seva QR code" width="180" height="180" loading="lazy">
+          <div class="seva-bank-fields">
+            <div class="bank-field"><span data-i18n="bank.accountHolder">Account Holder</span><strong data-i18n="bank.trustA.holder" data-i18n-a="bank.trustA.holder" data-i18n-b="bank.trustB.holder">PENDING — account holder to be provided</strong></div>
+            <div class="bank-field"><span data-i18n="bank.accountNumber">Account Number</span><strong data-i18n="bank.trustA.number" data-i18n-a="bank.trustA.number" data-i18n-b="bank.trustB.number">PENDING-ACCOUNT-NUMBER</strong></div>
+            <div class="bank-field"><span data-i18n="bank.ifsc">IFSC</span><strong data-i18n="bank.trustA.ifsc" data-i18n-a="bank.trustA.ifsc" data-i18n-b="bank.trustB.ifsc">PENDING-IFSC</strong></div>
+            <div class="bank-field"><span data-i18n="bank.bankBranch">Bank &amp; Branch</span><strong data-i18n="bank.trustA.bankBranch" data-i18n-a="bank.trustA.bankBranch" data-i18n-b="bank.trustB.bankBranch">PENDING — bank &amp; branch to be provided</strong></div>
+          </div>
+        </div>
         <label for="sevaQrPurpose" data-i18n="seva.choosePurpose">Choose a purpose</label>
         <select class="seva-purpose-select" id="sevaQrPurpose">
           <option value="annadana" data-amount="101" data-i18n="seva.purposeAnnadana">Anna Danam</option>
@@ -222,15 +304,8 @@
       <p class="footer-brand" data-i18n="footer.trustNames">Sri Sai Dharma Samrakshana Prema Kuteeram<br>Sri Maha Periyava Dharma Samrakshana Prema Kuteeram Trust</p>
       <p><a href="/trust-deed" data-i18n="footer.trustDeedLink">Trust Deed</a></p>
       <p>A registered charitable trust serving with love through seva, devotion, and community.</p>
-    </div>
-    <div>
-      <h4>Pages</h4>
-      <a href="index.html">Home</a><br>
-      <a href="about.html">Activities</a><br>
-      <a href="trustees.html">Trustees</a><br>
-      <a href="gallery.html">Gallery</a><br>
-      <a href="events.html">Events</a><br>
-      <a href="dashboard.html">Dashboard</a>
+    
+      <p class="footer-pages-row"><a href="index.html">Home</a> · <a href="about.html">Activities</a> · <a href="trustees.html">Trustees</a> · <a href="gallery.html">Gallery</a> · <a href="events.html">Events</a> · <a href="dashboard.html">Dashboard</a> · <a href="/donors">Donors</a></p>
     </div>
     <div>
       <h4>Activities</h4>
@@ -250,12 +325,12 @@
   </div>
 </footer>
 
-<!-- Scripts â€” deferred so they never block HTML parse -->
+<!-- Scripts — deferred so they never block HTML parse -->
 <!-- Tailwind CSS runtime (async, non-critical render path) -->
 <script async src="https://cdn.tailwindcss.com"></script>
 <!-- Supabase JS SDK -->
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<!-- App scripts â€” defer preserves execution order -->
+<!-- App scripts — defer preserves execution order -->
 <script defer src="/js/main.js?v=1.4.1"></script>
 <script defer src="/js/supabase-client.js?v=1.2.0"></script>
 <script src="/js/i18n.js" defer></script>

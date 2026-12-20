@@ -6,8 +6,10 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sathya Sai Trust — Dashboard</title>
+<title>Dashboard — Sri Sai Dharma & Sri Maha Periyava Trusts</title>
 <meta name="description" content="Sathya Sai Prema Kuterram member dashboard — digital card, daily blessings, and seva history.">
+<meta property="og:title" content="Dashboard — Sri Sai Dharma &amp; Sri Maha Periyava Trusts">
+<meta name="twitter:title" content="Dashboard — Sri Sai Dharma &amp; Sri Maha Periyava Trusts">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://saidharmasamrakshanapremakuteeram.qzz.io/dashboard">
 <link rel="alternate" type="application/rss+xml" title="Sathya Sai Prema Kuterram Feed" href="/feed.xml">
@@ -354,8 +356,8 @@
   <div class="container">
     <a href="index.html" class="nav-brand">
       <img src="/assets/brand/logo.webp" alt="Sathya Sai Prema Kuterram trust logo" class="nav-logo-img" width="40" height="40" loading="eager">
-      SSPK
-    </a>
+      <img class="nav-logo-img" src="/assets/2nd-trust/mahaperiyava logo.jpeg" alt="Sri Maha Periyava Dharma Samrakshana Prema Kuteeram Trust logo" width="40" height="40">
+      </a>
     <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">&#9776;</button>
     <div class="nav-links" id="navLinks">
       <a href="index.html" data-i18n="nav.home">Home</a>
@@ -577,6 +579,7 @@
         <button type="button" class="admin-tab" data-tab="events">&#128197; Events</button>
         <button type="button" class="admin-tab" data-tab="gallery">&#128444;&#65039; Gallery</button>
         <button type="button" class="admin-tab" data-tab="weekly">&#127908; Weekly Messages</button>
+        <button type="button" class="admin-tab" data-tab="donors">&#128176; Donors</button>
       </div>
 
       <!-- Overview Section -->
@@ -794,6 +797,115 @@
         </div>
       </div>
       </section>
+
+      <!-- Donors Section -->
+      <section class="admin-tab-section" id="tab-donors">
+        <div class="admin-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
+            <h3 style="margin:0; border-bottom:1px solid var(--border); padding-bottom:12px; flex:1;">Donor Contributions</h3>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <label for="donorAdminTrustFilter" style="font-size:13px; font-weight:600;">Trust</label>
+              <select id="donorAdminTrustFilter" data-donor-trust style="padding:8px; border:1px solid var(--border); border-radius:4px; background:var(--surface); color:var(--fg); font-size:14px;">
+                <option value="A">Trust A</option>
+                <option value="B">Trust B</option>
+              </select>
+              <button type="button" id="donorExportBtn" data-donor-export class="btn btn-outline" style="padding:6px 14px; font-size:13px;">Export Excel</button>
+            </div>
+          </div>
+
+          <form id="donorAdminForm" data-donor-form autocomplete="off" style="margin-bottom:24px; padding:16px; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+            <h4 style="margin-bottom:12px; font-weight:600;">Add / Edit Entry</h4>
+            <input type="hidden" id="donorAdminId">
+            <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:12px; margin-bottom:12px;">
+              <div>
+                <label for="donorAdminName" style="font-size:13px; font-weight:600; display:block; margin-bottom:4px;">Donor Name *</label>
+                <input type="text" id="donorAdminName" required maxlength="120" style="width:100%; padding:8px; border:1px solid var(--border); border-radius:4px; background:var(--surface); color:var(--fg);">
+              </div>
+              <div>
+                <label for="donorAdminAmount" style="font-size:13px; font-weight:600; display:block; margin-bottom:4px;">Amount (INR) *</label>
+                <input type="number" id="donorAdminAmount" required min="1" max="100000000" step="1" style="width:100%; padding:8px; border:1px solid var(--border); border-radius:4px; background:var(--surface); color:var(--fg);">
+              </div>
+              <div>
+                <label for="donorAdminDate" style="font-size:13px; font-weight:600; display:block; margin-bottom:4px;">Donation Date *</label>
+                <input type="date" id="donorAdminDate" required style="width:100%; padding:8px; border:1px solid var(--border); border-radius:4px; background:var(--surface); color:var(--fg);">
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:12px; margin-bottom:12px;">
+              <div>
+                <label for="donorAdminTrust" style="font-size:13px; font-weight:600; display:block; margin-bottom:4px;">Trust *</label>
+                <select id="donorAdminTrust" required style="width:100%; padding:8px; border:1px solid var(--border); border-radius:4px; background:var(--surface); color:var(--fg);">
+                  <option value="A">Trust A</option>
+                  <option value="B">Trust B</option>
+                </select>
+              </div>
+              <div>
+                <label for="donorAdminConcern" style="font-size:13px; font-weight:600; display:block; margin-bottom:4px;">Purpose Mode</label>
+                <select id="donorAdminConcern" style="width:100%; padding:8px; border:1px solid var(--border); border-radius:4px; background:var(--surface); color:var(--fg);">
+                  <option value="">—</option>
+                  <option value="with_concern">With purpose</option>
+                  <option value="from_bank">Via bank</option>
+                  <option value="without_concern">Without purpose</option>
+                </select>
+              </div>
+              <div>
+                <label for="donorAdminPhone" style="font-size:13px; font-weight:600; display:block; margin-bottom:4px;">Phone</label>
+                <input type="text" id="donorAdminPhone" maxlength="15" style="width:100%; padding:8px; border:1px solid var(--border); border-radius:4px; background:var(--surface); color:var(--fg);">
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:12px; margin-bottom:12px;">
+              <div>
+                <label for="donorAdminEmail" style="font-size:13px; font-weight:600; display:block; margin-bottom:4px;">Email</label>
+                <input type="email" id="donorAdminEmail" maxlength="254" style="width:100%; padding:8px; border:1px solid var(--border); border-radius:4px; background:var(--surface); color:var(--fg);">
+              </div>
+              <div>
+                <label for="donorAdminPan" style="font-size:13px; font-weight:600; display:block; margin-bottom:4px;">PAN</label>
+                <input type="text" id="donorAdminPan" maxlength="10" style="width:100%; padding:8px; border:1px solid var(--border); border-radius:4px; background:var(--surface); color:var(--fg); text-transform:uppercase;">
+              </div>
+              <div>
+                <label for="donorAdmin80g" style="font-size:13px; font-weight:600; display:block; margin-bottom:4px;">80G Receipt</label>
+                <select id="donorAdmin80g" style="width:100%; padding:8px; border:1px solid var(--border); border-radius:4px; background:var(--surface); color:var(--fg);">
+                  <option value="">—</option>
+                  <option value="true">Yes</option>
+                  <option value="false">No</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:12px; margin-bottom:12px;">
+              <div>
+                <label for="donorAdminStreet" style="font-size:13px; font-weight:600; display:block; margin-bottom:4px;">Street</label>
+                <input type="text" id="donorAdminStreet" maxlength="200" style="width:100%; padding:8px; border:1px solid var(--border); border-radius:4px; background:var(--surface); color:var(--fg);">
+              </div>
+              <div>
+                <label for="donorAdminCity" style="font-size:13px; font-weight:600; display:block; margin-bottom:4px;">City</label>
+                <input type="text" id="donorAdminCity" maxlength="100" style="width:100%; padding:8px; border:1px solid var(--border); border-radius:4px; background:var(--surface); color:var(--fg);">
+              </div>
+              <div>
+                <label for="donorAdminState" style="font-size:13px; font-weight:600; display:block; margin-bottom:4px;">State</label>
+                <input type="text" id="donorAdminState" maxlength="100" style="width:100%; padding:8px; border:1px solid var(--border); border-radius:4px; background:var(--surface); color:var(--fg);">
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns: 1fr 2fr; gap:12px; margin-bottom:12px;">
+              <div>
+                <label for="donorAdminPincode" style="font-size:13px; font-weight:600; display:block; margin-bottom:4px;">PIN Code</label>
+                <input type="text" id="donorAdminPincode" maxlength="6" style="width:100%; padding:8px; border:1px solid var(--border); border-radius:4px; background:var(--surface); color:var(--fg);">
+              </div>
+              <div>
+                <label for="donorAdminRemarks" style="font-size:13px; font-weight:600; display:block; margin-bottom:4px;">Remarks</label>
+                <input type="text" id="donorAdminRemarks" maxlength="500" style="width:100%; padding:8px; border:1px solid var(--border); border-radius:4px; background:var(--surface); color:var(--fg);">
+              </div>
+            </div>
+            <div style="display:flex; gap:12px;">
+              <button type="submit" class="btn btn-primary" style="padding:6px 14px; font-size:13px;">Save Entry</button>
+              <button type="button" id="donorFormCancel" class="btn btn-outline" style="padding:6px 14px; font-size:13px;">Cancel</button>
+            </div>
+            <div id="donorAdminStatus" style="margin-top:10px; font-size:13px; color:var(--muted);"></div>
+          </form>
+
+          <div id="adminDonorList" data-donor-list style="display:flex; flex-direction:column; gap:12px;">
+            <!-- Dynamic donor list -->
+          </div>
+        </div>
+      </section>
     </div>
 
   </div>
@@ -806,10 +918,8 @@
     <div>
       <p class="footer-brand" data-i18n="footer.trustNames">Sri Sai Dharma Samrakshana Prema Kuteeram<br>Sri Maha Periyava Dharma Samrakshana Prema Kuteeram Trust</p>
       <p>A registered charitable trust serving with love through seva, devotion, and community.</p>
-    </div>
-    <div>
-      <h4>Pages</h4>
-      <a href="index.html">Home</a><br><a href="about.html">Activities</a><br><a href="trustees.html">Trustees</a><br><a href="gallery.html">Gallery</a>
+    
+      <p class="footer-pages-row"><a href="index.html">Home</a> · <a href="about.html">Activities</a> · <a href="trustees.html">Trustees</a> · <a href="gallery.html">Gallery</a> · <a href="/donors">Donors</a></p>
     </div>
     <div>
       <h4>Activities</h4>

@@ -113,10 +113,11 @@ async function handleOrder(req, res) {
   if (!enforceSameOrigin(req, res)) return;
   if (!rateLimit('order:' + clientIp(req), CREATE_LIMIT_PER_MINUTE, 60 * 1000).allowed) return tooMany(res);
   const body = await jsonBody(req);
-  const { amount, purpose, donor } = body;
+  const { amount, purpose, donor, trust } = body;
   const rupees = validateAmount(amount);
   if (rupees === null) return res.status(400).json({ error: 'Invalid amount' });
-  const payload = buildOrderPayload(rupees, purpose, donor);
+  if (trust !== 'A' && trust !== 'B') return res.status(400).json({ error: 'Invalid trust' });
+  const payload = buildOrderPayload(rupees, purpose, donor, trust);
   payload.amount = rupees * 100;
   try {
     const rp = await fetch('https://api.razorpay.com/v1/orders', { method: 'POST', headers: razorpayHeaders(), body: JSON.stringify(payload) });
@@ -131,10 +132,11 @@ async function handlePaymentLink(req, res) {
   if (!enforceSameOrigin(req, res)) return;
   if (!rateLimit('payment-link:' + clientIp(req), CREATE_LIMIT_PER_MINUTE, 60 * 1000).allowed) return tooMany(res);
   const body = await jsonBody(req);
-  const { amount, purpose, donor } = body;
+  const { amount, purpose, donor, trust } = body;
   const rupees = validateAmount(amount);
   if (rupees === null) return res.status(400).json({ error: 'Invalid amount' });
-  const payload = buildPaymentLinkPayload(rupees, purpose, donor);
+  if (trust !== 'A' && trust !== 'B') return res.status(400).json({ error: 'Invalid trust' });
+  const payload = buildPaymentLinkPayload(rupees, purpose, donor, trust);
   try {
     const rp = await fetch('https://api.razorpay.com/v1/payment_links', { method: 'POST', headers: razorpayHeaders(), body: JSON.stringify(payload) });
     const data = await rp.json();
@@ -148,10 +150,11 @@ async function handleSubscription(req, res) {
   if (!enforceSameOrigin(req, res)) return;
   if (!rateLimit('subscription:' + clientIp(req), CREATE_LIMIT_PER_MINUTE, 60 * 1000).allowed) return tooMany(res);
   const body = await jsonBody(req);
-  const { amount, interval, donor } = body;
+  const { amount, interval, donor, trust } = body;
   const rupees = validateAmount(amount);
   if (rupees === null) return res.status(400).json({ error: 'Invalid amount' });
-  const payload = buildSubscriptionPayload(rupees, interval, donor);
+  if (trust !== 'A' && trust !== 'B') return res.status(400).json({ error: 'Invalid trust' });
+  const payload = buildSubscriptionPayload(rupees, interval, donor, trust);
   try {
     const rp = await fetch('https://api.razorpay.com/v1/subscriptions', { method: 'POST', headers: razorpayHeaders(), body: JSON.stringify(payload) });
     const data = await rp.json();

@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donor Register — Sri Sai Dharma & Sri Maha Periyava Trusts</title>
+<meta name="description" content="Record your contribution to Sri Sai Dharma Samrakshana Prema Kuteeram or Sri Maha Periyava Dharma Samrakshana Prema Kuteeram Trust in the official donor register.">
+<meta property="og:title" content="Donor Register — Sri Sai Dharma &amp; Sri Maha Periyava Trusts">
+<meta property="og:description" content="Record your contribution to either trust in the official donor register.">
+<meta name="twitter:title" content="Donor Register — Sri Sai Dharma &amp; Sri Maha Periyava Trusts">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://saidharmasamrakshanapremakuteeram.qzz.io/donors">
+<link rel="stylesheet" href="/css/critical.css?v=1.0.0">
+<link rel="stylesheet" href="/css/theme.css?v=1.2.1" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/css/divine.css?v=1.2.0" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/css/theme.css?v=1.2.1"><link rel="stylesheet" href="/css/divine.css?v=1.2.0"></noscript>
+<style>
+  .hidden { display: none !important; }
+
+  .auth-container {
+    max-width: 560px;
+    margin: 0 auto 60px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+  }
+  .auth-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .auth-header h2 {
+    font-family: var(--font-heading);
+    color: var(--fg);
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  .auth-header p {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .input-group { margin-bottom: 16px; }
+  .input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--fg);
+  }
+  .input-group input,
+  .input-group select,
+  .input-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    transition: all 0.2s ease;
+  }
+  .input-group select {
+    appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg fill="%23a1a1a1" height="20" width="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 14px;
+    padding-right: 34px;
+  }
+  .input-group textarea {
+    min-height: 84px;
+    resize: vertical;
+  }
+  .input-group input:focus,
+  .input-group select:focus,
+  .input-group textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px oklch(62% 0.16 50 / 0.15);
+  }
+  .input-group.has-error select {
+    border-color: oklch(58% 0.19 25);
+  }
+  .field-error {
+    display: none;
+    font-size: 12px;
+    color: var(--danger);
+    margin-top: 4px;
+  }
+  .field-error.visible { display: block; }
+  .input-group.has-error input,
+  .input-group.has-error select,
+  .input-group.has-error textarea {
+    border-color: oklch(58% 0.19 25);
+  }
+  .input-group.valid input,
+  .input-group.valid select,
+  .input-group.valid textarea {
+    border-color: oklch(55% 0.15 150);
+  }
+  .required-asterisk { color: var(--danger); }
+
+  .form-row {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 0;
+  }
+  .form-row.cols-2 { grid-template-columns: 1fr 1fr; }
+  .form-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  .checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--fg);
+  }
+  .checkbox-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .form-status {
+    display: none;
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .form-status.error {
+    display: block;
+    background: oklch(55% 0.19 25 / 0.1);
+    border: 1px solid oklch(55% 0.19 25 / 0.35);
+    color: var(--danger);
+  }
+
+  .success-wrap {
+    text-align: center;
+    padding: 24px 0 8px;
+  }
+  .success-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    background: oklch(60% 0.15 150 / 0.15);
+    border: 2px solid oklch(60% 0.15 150 / 0.5);
+    color: oklch(50% 0.15 150);
+  }
+  .success-wrap h3 {
+    font-family: var(--font-heading);
+    color: var(--fg);
+    margin-bottom: 10px;
+  }
+  .success-wrap p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+  }
+
+  @media (max-width: 560px) {
+    .auth-container { padding: 22px 18px; }
+    .form-row.cols-2,
+    .form-row.cols-3 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Skip to Content Link -->
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- Loading Screen -->
+<div class="loader" id="loader">
+  <div class="loader-ring"></div>
+  <div class="loader-text">Sai Ram</div>
+</div>
+
+<!-- Cursor Glow -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- Nav -->
+<nav id="mainNav">
+  <div class="container">
+    <a href="index.html" class="nav-brand">
+      <img src="/assets/brand/logo.webp" alt="Sathya Sai Prema Kuterram trust logo" class="nav-logo-img" width="40" height="40" loading="eager">
+      <img class="nav-logo-img" src="/assets/2nd-trust/mahaperiyava logo.jpeg" alt="Sri Maha Periyava Dharma Samrakshana Prema Kuteeram Trust logo" width="40" height="40">
+      </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">&#9776;</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="about.html" data-i18n="nav.about">About</a>
+      <a href="trustees.html" data-i18n="nav.trustees">Trustees</a>
+      <a href="gallery.html" data-i18n="nav.gallery">Gallery</a>
+      <a href="events.html" data-i18n="nav.events">Events</a>
+      <a href="dashboard.html" class="donate-btn" data-i18n="nav.dashboard">Dashboard</a>
+    </div>
+    <div id="langSwitcher"></div>
+  </div>
+</nav>
+
+<main id="main-content">
+
+<!-- Page header -->
+<section class="page-header" data-animate="fade-up">
+  <h1 data-i18n="donors.pageTitle">Donor Register</h1>
+  <p data-i18n="donors.pageSubtitle">Record your contribution to either trust — for 80G receipts and register entries.</p>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="auth-container" data-animate="scale-in">
+      <div id="donorFormWrap">
+        <div class="auth-header">
+          <h2 data-i18n="donors.formTitle">Donor Contribution Entry</h2>
+          <p data-i18n="donors.formSubtitle">Fill in the details below and submit. Required fields are marked with *.</p>
+        </div>
+        <form id="donorForm" novalidate>
+          <div class="input-group">
+            <label for="donorTrust"><span data-i18n="donors.trustLabel">Choose your trust</span> <span class="required-asterisk">*</span></label>
+            <select id="donorTrust" required>
+              <option value="A" data-i18n="donors.trustA">Sri Sai Dharma Trust</option>
+              <option value="B" data-i18n="donors.trustB">Maha Periyava Trust</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="donorName"><span data-i18n="donors.name">Donor name</span> <span class="required-asterisk">*</span></label>
+            <input type="text" id="donorName" maxlength="120" autocomplete="name" required>
+          </div>
+          <div class="form-row cols-2">
+            <div class="input-group">
+              <label for="donorPhone" data-i18n="donors.phone">Phone number</label>
+              <input type="tel" id="donorPhone" maxlength="20" autocomplete="tel" placeholder="98765 43210">
+            </div>
+            <div class="input-group">
+              <label for="donorEmail" data-i18n="donors.email">Email (for your receipt)</label>
+              <input type="email" id="donorEmail" maxlength="254" autocomplete="email" placeholder="donor@example.com">
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="donorStreet" data-i18n="donors.street">Street address</label>
+            <input type="text" id="donorStreet" maxlength="200" autocomplete="street-address">
+          </div>
+          <div class="form-row cols-3">
+            <div class="input-group">
+              <label for="donorCity" data-i18n="donors.city">City</label>
+              <input type="text" id="donorCity" maxlength="100" autocomplete="address-level2">
+            </div>
+            <div class="input-group">
+              <label for="donorState" data-i18n="donors.state">State</label>
+              <input type="text" id="donorState" maxlength="100" autocomplete="address-level1">
+            </div>
+            <div class="input-group">
+              <label for="donorPincode" data-i18n="donors.pincode">PIN code</label>
+              <input type="text" id="donorPincode" maxlength="6" inputmode="numeric" autocomplete="postal-code" placeholder="639001">
+            </div>
+          </div>
+          <div class="form-row cols-2">
+            <div class="input-group">
+              <label for="donorPan" data-i18n="donors.pan">PAN (optional, for 80G)</label>
+              <input type="text" id="donorPan" maxlength="10" placeholder="ABCDE1234F" style="text-transform:uppercase;">
+            </div>
+            <div class="input-group">
+              <label for="donorConcern"><span data-i18n="donors.concernLabel">Purpose mode</span> <span class="required-asterisk">*</span></label>
+              <select id="donorConcern" required>
+                <option value="with_concern" data-i18n="donors.concernWithConcern">With purpose</option>
+                <option value="from_bank" data-i18n="donors.concernFromBank">Via bank</option>
+                <option value="without_concern" data-i18n="donors.concernWithoutConcern">Without purpose</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row cols-2">
+            <div class="input-group">
+              <label for="donorAmount"><span data-i18n="donors.amount">Amount (INR)</span> <span class="required-asterisk">*</span></label>
+              <input type="number" id="donorAmount" min="0.01" max="100000000" step="0.01" inputmode="decimal" required>
+            </div>
+            <div class="input-group">
+              <label for="donorDate"><span data-i18n="donors.date">Donation date</span> <span class="required-asterisk">*</span></label>
+              <input type="date" id="donorDate" required>
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="donorRemarks" data-i18n="donors.remarks">Remarks (optional)</label>
+            <textarea id="donorRemarks" maxlength="500"></textarea>
+          </div>
+          <label class="checkbox-group" for="donor80g">
+            <input type="checkbox" id="donor80g" checked>
+            <span data-i18n="donors.receipt80g">I need an 80G receipt</span>
+          </label>
+          <button type="submit" class="btn btn-primary" id="donorSubmit" style="width:100%;" data-i18n="donors.submitBtn">Submit entry</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="success-wrap hidden" id="successWrap">
+        <div class="success-icon" aria-hidden="true">&#10003;</div>
+        <h3 data-i18n="donors.successTitle">Entry recorded</h3>
+        <p data-i18n="donors.successMsg">Thank you! Your contribution has been recorded in the donor register.</p>
+        <button type="button" class="btn btn-outline" id="anotherBtn" data-i18n="donors.submitAnother">Record another entry</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div>
+      <p class="footer-brand" data-i18n="footer.trustNames">Sri Sai Dharma Samrakshana Prema Kuteeram<br>Sri Maha Periyava Dharma Samrakshana Prema Kuteeram Trust</p>
+      <p>A registered charitable trust serving with love through seva, devotion, and community.</p>
+
+      <p class="footer-pages-row"><a href="index.html">Home</a> · <a href="about.html">Activities</a> · <a href="trustees.html">Trustees</a> · <a href="gallery.html">Gallery</a> · <a href="/donors">Donors</a></p>
+    </div>
+    <div>
+      <h4>Activities</h4>
+      <a href="events.html">Bhajans</a><br><a href="events.html">Seva</a><br><a href="events.html">Study Circle</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>Email: info@sathyasaipremakuterram.org</p>
+      <p>Phone: +91-XXXXXXXXXX</p>
+      <a href="/trust-deed" data-i18n="footer.trustDeedLink">Trust Deed</a><br><a href="/privacy">Privacy Policy</a><br><a href="/terms">Terms of Service</a><br><a href="/contact">Contact Us</a>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Sri Sai Dharma Samrakshana Prema Kuteeram &amp; Sri Maha Periyava Dharma Samrakshana Prema Kuteeram Trust. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="/js/main.js?v=1.4.1" defer></script>
+<script src="/js/i18n.js" defer></script>
+<script src="/js/donors.js" defer></script>
+<script defer>
+document.addEventListener('DOMContentLoaded', function() {
+  var loader = document.getElementById('loader');
+  if (loader) setTimeout(function() { loader.classList.add('done'); }, 400);
+});
+</script>
+</body>
+</html>

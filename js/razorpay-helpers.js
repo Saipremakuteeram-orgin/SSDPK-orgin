@@ -7,13 +7,18 @@ export function validateAmount(value) {
   return n;
 }
 
-export function buildOrderPayload(amount, purpose, donor = {}) {
+function prefixedPurpose(trust, purpose) {
+  if (trust !== 'A' && trust !== 'B') return purpose || '';
+  return (trust === 'B' ? 'Trust B' : 'Trust A') + ' \u00b7 ' + (purpose || '');
+}
+
+export function buildOrderPayload(amount, purpose, donor = {}, trust) {
   return {
     amount,
     currency: 'INR',
     receipt: 'seva_' + Date.now(),
     notes: {
-      purpose: purpose || '',
+      purpose: prefixedPurpose(trust, purpose),
       donor_name: donor.name || '',
       donor_email: donor.email || '',
       donor_phone: donor.phone || ''
@@ -21,13 +26,13 @@ export function buildOrderPayload(amount, purpose, donor = {}) {
   };
 }
 
-export function buildPaymentLinkPayload(amount, purpose, donor = {}) {
+export function buildPaymentLinkPayload(amount, purpose, donor = {}, trust) {
   return {
     amount,
     currency: 'INR',
-    description: purpose || '',
+    description: prefixedPurpose(trust, purpose),
     notes: {
-      purpose: purpose || '',
+      purpose: prefixedPurpose(trust, purpose),
       donor_name: donor.name || '',
       donor_email: donor.email || '',
       donor_phone: donor.phone || ''
@@ -37,7 +42,7 @@ export function buildPaymentLinkPayload(amount, purpose, donor = {}) {
   };
 }
 
-export function buildSubscriptionPayload(amount, interval, donor = {}) {
+export function buildSubscriptionPayload(amount, interval, donor = {}, trust) {
   const period = interval === 'yearly' ? 'yearly' : 'monthly';
   return {
     plan: {
@@ -49,7 +54,7 @@ export function buildSubscriptionPayload(amount, interval, donor = {}) {
         currency: 'INR'
       },
       notes: {
-        purpose: 'Monthly Seva',
+        purpose: prefixedPurpose(trust, 'Monthly Seva'),
         donor_name: donor.name || '',
         donor_email: donor.email || '',
         donor_phone: donor.phone || ''
